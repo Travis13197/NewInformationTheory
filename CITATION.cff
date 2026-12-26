@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this repository, cite the specific paper PDF and its original bibliographic record; this file identifies the collected project rather than asserting one published article."
+title: "New Information Theory: P0–P6 papers and reading guides"
+abstract: >-
+  A curated local project containing seven research papers on the physical nature of information, records, future operations, statistical prediction, quantum measurement, thermodynamics and arithmetic tensor geometry, with Chinese reading guides and explicitly scoped finite verification materials.
+version: 0.1.0
+license: NONE
+keywords:
+  - physical information
+  - information theory
+  - physical records
+  - quantum information
+  - arithmetic tensor geometry
