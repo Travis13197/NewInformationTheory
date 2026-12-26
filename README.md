@@ -1,4 +1,4 @@
-# New Information Theory
+# Building the New Information Theory based on Arithmetic Tensor Geometry
 
 > **Information is a physical distinction that remains usable under declared future operations.**
 
