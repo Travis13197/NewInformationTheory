@@ -1,7 +1,19 @@
-# P1 代码状态
+# P1 · Detector schedules | 探测器设置
 
-P1 原文说明配套 Python 3.12 包包含 `figure_data.py`、`principles.py`、`joint_checks.py`、`radius.py` 和 `Replication/verify.py`。当前工作区没有取得该包或可核验的公共下载地址，目录保持为空并保留事实说明。
+> [Paper guide](../../preprint/P1_Detector_Before_Question/README.md) · [PDF](../../preprint/P1_Detector_Before_Question/P1_detector_before_question.pdf) · [Source](check.py)
 
-- 原文输入：有限经典模型。
-- 原文输出：组合设计、三阶平衡和校准反例的理论/有限计算。
-- 本仓库状态：`check.py` 是新写的独立有限复算，不是原作者程序。它精确枚举 P1 的七地址循环三元组，核对 21 个标准地址对的 `100/10989`，再核对改变背景先验后轮盘 `16/1763` 与均匀三元组 `560464/61484625` 的差异。运行：`python check.py`。这只复算原文中的明确算例，不证明一般组合设计定理。
+> **All 21 standard comparisons tie. Changing the background separates the schedules. | 21 项标准比较全部打平，背景频率改变后两种设置的得分出现差别。**
+
+## Run locally | 本地运行
+
+The check uses only the Python standard library. Run the following commands in this directory with Python 3.12. Keep assertions enabled so that mismatches stop the calculation.
+
+```bash
+python check.py
+```
+
+## What the script tests | 脚本检验什么？
+
+The script enumerates the seven cyclic shifts of {0, 1, 3} and all 35 triples with rational arithmetic. It checks 100/10989 on each standard pair and the changed-background fractions 16/1763 and 560464/61484625 (Fig. 3, B6). The general optimality proof and the original replication suite described on page 12 fall outside this example.
+
+**Scope: independent finite check, separate from the paper’s original software. | 范围：独立的有限算例复核，与原论文的配套软件分开。**

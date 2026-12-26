@@ -1,79 +1,54 @@
-# P6｜Building a Unified Theory of Information through Arithmetic Tensor Geometry
+# P6 · Building a Unified Theory of Information through Arithmetic Tensor Geometry | 通过算术张量几何构建统一信息理论
 
-**副标题**：*From Physical Interactions to Task-Dependent Information Measures*  
-**中文定位**：统一信息理论、记录响应理论、联合参考、网络价格和有限算术精度  
-**原始文件**：[P6 PDF](P6_building_uti_atg.pdf)
+*From Physical Interactions to Task-Dependent Information Measures* | *从物理相互作用到依任务而定的信息量*
 
-## 背景与论文定位
+Chuanyang Liu · [PDF · 131 pages](P6_building_uti_atg.pdf) · [Code guide](../../code/P6_UTI_ATG/README.md) · [Python check](../../code/P6_UTI_ATG/check.py)
 
-P6 是七篇中的综合理论稿。它把前六篇的物理记录、未知未来问题、来源审计、量子测量、时间参考和共同写入组织成一套有限操作框架。论文中的三个名称各有职责：
+> **This paper compares two designs in which the extra archive rate doubles from one to two bits per reading while the ideal reset saving falls from one to about 0.07388 bit equivalents. | 本文比较了两种设计：每次读数的新增档案率从 1 比特增至 2 比特，理想复位节省却从 1 比特当量降至约 0.07388 比特当量。**
 
-- **UTI（Unified Theory of Information）**：研究哪些物理区别能够跨越时间、参考和实现边界；
-- **RRT（Record-Response Theory）**：定义有限试验中的响应标签、可替换性、组合和历史等价；
-- **ATG（Arithmetic Tensor Geometry）**：在特定网络和算术约束下计算表示价格与转换条件。
+## When can a replacement stand in for the original? | 替代记录何时能代替原件？
 
-UTI 是理论建设纲领，RRT 是有限操作核心，ATG 是实现模型的一层。它们不能被合并成一个无条件的能耗定律。
+A laboratory sends a reading to a second site. The recipient can check it against two sealed reference registers, first separately and later together. If a replacement passes the separate tests, can the laboratory safely discard the original reading?
 
-## 响应标签与记录替换
+For a simple example, let $A$ and $B$ be independent fair bits and let $Y$ record whether they differ. Either reference alone is independent of $Y$. The pair determines $Y$ exactly. Flipping the reading preserves every separate test and makes every joint parity check fail.
 
-设有限读数为 `Y`，使用前就声明了一组以后可做的参考测试。每个读数 `y` 对每个参考 `j` 都有一行条件响应概率 `f_j(y)`。把这些行连在一起，就得到响应标签 `T(y)`。
+P6 calls the broader research programme Unified Theory of Information (UTI). Its finite mathematical core, Record-Response Theory (RRT), specifies what later readers can test. Arithmetic Tensor Geometry (ATG) asks how to represent the required responses at separated sites when local maps and numerical precision are constrained.
 
-论文的 R1 结果说明，在正概率有限源、固定菜单和盲随机替换条件下，一份新记录 `Z` 能精确保留全部注册联合响应，当且仅当：
+## The reference tests determine which readings can be exchanged | 参考检验决定哪些读数可以互换
+
+Let $Y$ have a positive distribution on a finite alphabet. For each permitted reference test $j$, write down the conditional distribution of its outcome given $Y=y$. Group two readings together exactly when all those rows agree. The resulting label $T(y)$ describes the response class. A blind replacement $Z$ can use $Y$ and private randomness but cannot consult the protected references.
+
+Theorem R1 (p. 12) gives a two-part criterion for exact preservation of every registered joint law:
 
 $$
-P_Z=P_Y,\qquad T(Z)=T(Y)\quad\text{几乎处处}.
+P_Z=P_Y,\qquad T(Z)=T(Y)\quad\text{almost surely}.
 $$
 
-这一结果只对已经登记的测试成立。加入新的联合参考后，原来可互换的两个读数可能必须分开。
+**A replacement must preserve both the frequencies of the readings and the response class of each reading. | 替代记录既要保持读数的分布，也要保留每个读数所属的响应类别。**
 
-## P6 的三个关键洞见
+With independent repetitions, a fixed finite memoryless test family and vanishing total variation error for the visible block, the infimum single-reader message rate is $H(T(Y))$ bits per reading. The reader can draw a new name within a class. Reproducing the original name on every trial would impose a stronger requirement. R5–R6 specify when a new test splits an old class. R7 (p. 105) asks whether two finite controlled machines agree on whole observation histories.
 
-### 1. 联合参考会增加记录义务
+## Four readings separate archive size from reset savings | 四个读数揭示档案大小与复位节省的差别
 
-两个参考端口分别看都可以与读数独立，联合起来却能恢复读数。例如两个公平比特的 XOR 等于读数时，单独审计不会要求保存这个区别，联合审计却可能要求完整的一比特标签。固定无记忆和整块误差趋零的条件下，新增标签率由新标签在旧标签条件下的熵决定。
+Give four readings equal probability. Conditional on each reading, each reference bit is fair. Only the probability $c_y$ that the two references disagree changes. The old tests see one class. A joint test sees a different class for every distinct $c_y$ (pp. 19–20).
 
-### 2. 档案率与复位价值可以逆序
+| Conditional disagreement probabilities | Additional archive rate (bit/reading) | Ideal reset saving in units of $k_B T_{\mathrm{bath}}\ln 2$ |
+|---|---:|---:|
+| 0, 0, 1, 1 | 1 | 1 |
+| 0.3, 0.4, 0.6, 0.7 | 2 | 0.073879 |
 
-论文用四个等概率读数给出两个设计。一个设计的额外档案需求为 1 bit，样本复位价值也为 1 bit 当量；另一个设计的额外档案需求增加到 2 bit，理想复位价值却降到约 `0.073879` bit 当量。更高的档案成本并不保证更高的预测或复位价值。
+The second design has four distinguishable probability rows. A single observed agreement or disagreement gives only weak evidence about which row produced it. The normalized saving is $I(Y;B\mid A)$ for resetting the reading register $Y$ with access to both reference samples instead of $A$ alone. These are two alternative joint designs under ideal reversible isothermal control.
 
-### 3. 表示、通信和物理功必须分开
+**The archive must remember which probability law applies. The controller gets just one draw from that law. | 档案必须记住适用的是哪条概率律，控制器拿到的却只是从这条律中抽取的一次样本。**
 
-在三点网络中，P6 分别计算经典通信代价和线性张量表示价格。即使两者有相似的长度—比特形式，允许的操作、公共种子、是否允许通信、是否计入失败分支以及误差模型都不同。ATG 的数学表示价格不能直接换算成任意装置的焦耳成本。
+## Communication and tensor representation carry different costs | 通信与张量表示的成本不同
 
-## 主要数学范围
+With no shared seed on a unit triangle, R8 (p. 85) assigns the two designs additional communication costs of 1 and 2 length-bits. The corresponding unrestricted linear representation increments are 1/2 and 1 length-bit. The latter count distance-weighted logarithms of wire dimensions. A linear factorization need not give a protocol for delivering an actual input. Neither calculation measures energy dissipated by the apparatus.
 
-- R1–R4：注册响应充分性、有限多价值摘要、档案/样本价值和固定量子参考；
-- R5–R7：响应组合、联合参考细化和有限受控历史等价；
-- 经典通信与网络：共同输出、共享种子、两读者交付和固定正误差审计；
-- ATG：三点线性网络、算术扩展和有限精度网格；
-- 量子：固定 POVM 可兼容性、方向响应和经典记录档案率；
-- 时间与尺度：弱证据、反复使用、前缀—后缀和宏观粗粒化。
+**Proof status: Theorem 3B assumes the external arithmetic hypothesis AT. The proof of 3I on page 83 has two separate gaps. | 证明状态：定理 3B 依赖外部算术假设 AT。第 83 页定理 3I 的证明另有两处需要修补。** Theorem 3A concerns the specified local linear network. Theorem 3I instead puts a binary grid on the entries of the final stochastic kernel. Vanishing error in the visible joint law need not make two entire label strings equal. The lower bound needs a count of nearby strings. The upper bound must charge for representing exceptional input rows as well. These gaps concern the argument; they do not settle the proposed formula.
 
-## 重要证明状态
+> **Key insight: To price a record, specify the reference tests, the task and the permitted implementation. Changing any one can change the answer. | 核心洞见：给记录定价前，要明确参考检验、具体任务和允许的实现方式。任一项改变都可能改变答案。**
 
-### Theorem 3A
+## What to check | 如何复核
 
-3A 是指定局部复线性网络表示模型中的结果。它不把全部网络协议、物理实验、任意相干量子转换或总能耗纳入同一价格。
-
-### Theorem 3B
-
-3B 依赖外部算术假设 `AT`。该假设没有在 P6 中得到证明，不能把 3B 写成无条件定理，也不能把有限程序复核写成对 AT 的验证。
-
-### Theorem 3I
-
-3I 讨论有限读数、固定无记忆审计、非负逐行随机核和二进制系数网格下的精度前沿。后续审查指出原证明需要修补两处：
-
-- 整体 TV 趋零不能推出整串响应标签完全相同；应改用平均错配率、Hamming 邻域和次指数计数；
-- 非典型输入和不完整组必须计入完整核的表示成本，不能因概率小就免费忽略。
-
-因此，原稿给出的前沿公式应保留为**明确模型下的作者主张**，同时标注证明修订责任。后续联合价格 J 的相干制备、经典生成和外部试次锚定部分也必须分别审查，不能合并成已经完成的统一等号链。
-
-## 通俗解释
-
-P6 把一个常见误解拆开：一份记录是否“有信息”，取决于未来是否能够用它区分某种情况；它值多少，取决于任务；保存或分发它要付出多少，取决于可用的物理协议。三者有关联，却没有理由总是按同一个数字排序。
-
-## 代码、数据与实验状态
-
-原文提到 v3.0 复现包，包括继承的 18 个有限检查程序以及附加精确算术复核。当前本地没有发现与原文完全一致、可确认版本的完整 v3.0 发行包。本仓库保留后续统一框架中的有限检查脚本，见 [P6 代码状态](../../code/P6_UTI_ATG/README.md) 和 [统一有限复核](../../code/P7_Unified_Framework/README.md)。
-
-本文没有报告本项目新采集的实验数据。有限算术、线性规划和协议模拟只能验证相应有限命题，不能作为渐近定理、普适统一理论或实际物理实现的独立认证。
+The independent script recomputes the four-reading example and tests a noisy binary reference with one random flip per block. At block length 1,024 the visible total variation distance is about 0.01439 although the two strings always differ. The paper describes a separate v3.0 bundle on p. 114. The local check covers these examples only.

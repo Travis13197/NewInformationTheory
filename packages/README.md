@@ -1,36 +1,43 @@
-# 复核包与打包说明
+# Download the collection or one paper | 下载整套资料或单篇论文
 
-当前项目的核心发布内容是 `preprint/` 下的七篇 PDF和中文 README。每篇论文的独立有限检查脚本位于 `code/P0_...` 到 `code/P6_...`；后续 UTI/RRT–ATG 检查位于 `code/P7_Unified_Framework/`。
+> [Project overview](../README.md) · [All guides](../preprint/README.md) · [Run the examples](../code/README.md)
 
-## 独立检查
+**Each paper bundle contains the unchanged PDF, its English-first guide and the matching Python check with instructions. | 每个单篇包都包含原始 PDF、英文为主的双语导读以及对应的 Python 复核程序和运行说明。**
 
-在仓库根目录运行：
+The full source archive also contains the follow-up research notes and scripts. It excludes generated archives and their checksum files. The examples reproduce selected calculations. Original replication suites are separate.
 
-```bash
-python code/P0_Records_and_Reset/check.py
-python code/P1_Detector_Design/check.py
-python code/P2_Record_Audit/check.py
-python code/P3_Qutrit/check.py
-python code/P4_Timestamp/check.py
-python code/P5_ATG/check.py
-python code/P6_UTI_ATG/check.py
+## Archives | 压缩包
+
+- [Complete source](NewInformationTheory_source.zip) · [SHA-256](NewInformationTheory_source.zip.sha256)
+
+- [P0 · Sampling and prediction](P0_paper_and_guide.zip) · [SHA-256](P0_paper_and_guide.zip.sha256) | 采样与预测
+
+- [P1 · Detector schedules](P1_paper_and_guide.zip) · [SHA-256](P1_paper_and_guide.zip.sha256) | 探测器设置
+
+- [P2 · Auditing a record](P2_paper_and_guide.zip) · [SHA-256](P2_paper_and_guide.zip.sha256) | 记录的来源审计
+
+- [P3 · Qutrit predictions](P3_paper_and_guide.zip) · [SHA-256](P3_paper_and_guide.zip.sha256) | 三能级量子预测
+
+- [P4 · Late timestamps](P4_paper_and_guide.zip) · [SHA-256](P4_paper_and_guide.zip.sha256) | 晚到的时间戳
+
+- [P5 · Memory across time](P5_paper_and_guide.zip) · [SHA-256](P5_paper_and_guide.zip.sha256) | 跨时记忆
+
+- [P6 · Joint references](P6_paper_and_guide.zip) · [SHA-256](P6_paper_and_guide.zip.sha256) | 联合参考
+
+## Verify and run | 校验与运行
+
+For a single paper, extract the ZIP with its folders intact. Open the guide in `preprint/` or the instructions in `code/`. The code guide lists dependencies and a command to run in that directory. The scripts for P0, P1, P4 and P5 use only the standard library. The quantum calculation in P3 uses NumPy. P2 and P6 also require SciPy.
+
+Compare the SHA-256 digest with the matching `.sha256` file. For example, run one of these commands from the download directory:
+
+```powershell
+Get-FileHash P0_paper_and_guide.zip -Algorithm SHA256
 ```
 
-P0、P1、P3、P4、P5 版本尽量使用标准库；P2/P6 和 P7 复核需要 NumPy/SciPy。完整依赖见仓库根目录 `requirements.txt` 和 P7 目录的 `requirements.txt`。
-
-## 总源码 ZIP
-
-运行：
-
 ```bash
-python tools/make_release.py
+sha256sum -c P0_paper_and_guide.zip.sha256
 ```
 
-脚本会创建 `packages/NewInformationTheory_source.zip` 和相应 SHA-256 文件。ZIP 包含：
+## Rebuild all archives | 重建全部压缩包
 
-- `preprint/` 七篇 PDF及说明；
-- `code/` 独立复核、后续框架复核和说明；
-- `README.md`、`docs/`、`references/`、`CITATION.cff`；
-- 依赖和校验文件。
-
-ZIP 不包含 `.git/`、缓存、临时日志、外部未取得源码、用户附件副本或评审工作区的 scratch 文件。它是本地归档，不是发布到远端的动作。
+Run `python tools/make_release.py` from the repository root with Python 3.12. The command builds seven individual archives and a full source archive, each with a SHA-256 file.

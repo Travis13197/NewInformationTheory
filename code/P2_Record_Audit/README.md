@@ -1,5 +1,20 @@
-# P2 代码状态
+# P2 · Auditing a record | 记录的来源审计
 
-P2 原文说明配套 Python 包包含 optical digits 数据切分、固定决策、模型检查、图表和验证脚本；外部数据来自 scikit-learn。当前工作区没有取得该源码包的完整可核验版本。
+> [Paper guide](../../preprint/P2_Record_Origin_and_Prediction/README.md) · [PDF](../../preprint/P2_Record_Origin_and_Prediction/P2_record_origin_and_prediction.pdf) · [Source](check.py)
 
-公开数据的数值例不能被解释为本项目物理实验。`check.py` 是新写的独立复算：核对 P2 16 地址的 `14/15` 审计值可对应 0 与 `196/225` 的两个方向解释方差比例；用 SciPy 复核 473、499 配对试验的零假设拒绝率和备择功效。它没有重跑 optical digits，也不包含原作者模型或数据。运行：`python check.py`。
+> **Both tags retain 14/15 of the audit value. The chosen contrast retains zero or 196/225 of its explained variance. | 两种标签都保留 14/15 的审计价值，指定差异的可解释方差保留比例却分别为零和 196/225。**
+
+## Run locally | 本地运行
+
+The numerical calculation requires NumPy and SciPy. Run the following commands in this directory with Python 3.12. Keep assertions enabled so that mismatches stop the calculation.
+
+```bash
+python -m pip install numpy scipy
+python check.py
+```
+
+## What the script tests | 脚本检验什么？
+
+The first calculation compares selective and uniform attenuation of fifteen contrasts (page 10, A13). The second averages a conditional binomial test over the number of discordant pairs (page 13). The resulting design powers are about 88.33% for 473 pairs and 90.03% for 499. The script uses no images and does not rerun the optical digits analysis.
+
+**Scope: independent finite check, separate from the paper’s original software. | 范围：独立的有限算例复核，与原论文的配套软件分开。**

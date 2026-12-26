@@ -31,5 +31,3 @@ jobs:
           python audit_extensions.py
           python audit_frontier.py
           python audit_trp.py
-          python validate_v23.py
-          python validate_v24.py

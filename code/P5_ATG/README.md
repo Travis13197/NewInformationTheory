@@ -1,5 +1,19 @@
-# P5 代码状态
+# P5 · Memory across time | 跨时记忆
 
-P5 原文说明有限例子使用枚举、矩阵计算和线性规划，且没有实验数据。PDF 没有给出当前工作区可核验的公共源包 URL。
+> [Paper guide](../../preprint/P5_Arithmetic_Tensor_Geometry/README.md) · [PDF](../../preprint/P5_Arithmetic_Tensor_Geometry/P5_towards_uti_atg.pdf) · [Source](check.py)
 
-本仓库没有把后续 UTI 脚本倒标成 P5 原作者程序。`check.py` 独立复算 P5 Table 2 的相同猜测成功率下三种 Brier 增益，并精确枚举 q=3、q=4 置换源第一次出现 parity 差异的阶数及有限 TV 值。运行只需 Python 标准库：`python check.py`。它不验证全局极限、复杂度下界或 ATG 的普适性。
+> **Three archives tie at 11/18 correct guesses, yet their probability forecasts differ. | 三种档案的猜对率同为 11/18，概率预测精度却不同。**
+
+## Run locally | 本地运行
+
+The check uses only the Python standard library. Run the following commands in this directory with Python 3.12. Keep assertions enabled so that mismatches stop the calculation.
+
+```bash
+python check.py
+```
+
+## What the script tests | 脚本检验什么？
+
+This check evaluates the Brier gains in Table 2: 1/54, 1/81 and 1/72. It then enumerates count vectors under even and odd permutations (G.3). Total variation first reaches 2/9 at length three for three letters and 5/324 at length six for four letters. This calculation does not test asymptotic memory bounds.
+
+**Scope: independent finite check, separate from the paper’s original software. | 范围：独立的有限算例复核，与原论文的配套软件分开。**

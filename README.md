@@ -1,142 +1,141 @@
-# Building the New Information Theory based on Arithmetic Tensor Geometry
+# Building the New Information Theory Based on Arithmetic Tensor Geometry | 基于算术张量几何构建新信息理论
 
-> **Information is a physical distinction that remains usable under declared future operations.**
+**Which distinctions survive a physical interaction, and what can a later reader do with them? | 一次物理相互作用结束后，哪些差异保留了下来？后来的读者能用它们做什么？**
 
-这是一个围绕信息物理本质、记录形成、未来参考、量子可读性、统计决策、热力学复位和算术张量几何建立的七篇预印本研究项目。项目按论文编号 `P0–P6` 组织，原始 PDF 和逐篇中文说明均位于 `preprint/`；可复核代码、脚本状态和打包文件位于 `code/` 与 `packages/`。
+A photograph suggests that a star brightened last night. Copy the plate ten times and a scratch at the star’s position appears in every copy. A second telescope observing the same sky can help test the claim. What makes its image more useful than one more copy?
 
-## 项目边界
+These seven preprints by Chuanyang Liu follow that question from a single detector to networks of readers. They ask what the apparatus recorded before the question was known, which comparisons a later experiment can make, and how much it costs to preserve those comparisons.
 
-本仓库完整收录七篇工作区 PDF，并提供面向读者的中文导读。它不把理论构建稿、有限数值检查或公开实验的二次计算写成“整套新信息理论已经被实验验证”。当前系列已经形成一个有实质内容的有限操作框架：
+> **The central proposal: Describe a physical record by the distinctions that later experiments can still detect. Then ask what each distinction is worth for a particular task. | 核心主张：先用后续实验仍能辨认的差异来描述物理记录，再考察每种差异对具体任务的价值。**
 
-- 物理相互作用在载体、参考或关联中留下差异；
-- 记录的内容取决于哪些未来操作仍能把差异转化为联合响应；
-- 预测、采样、来源审计、量子判别、编码、复位和网络表示是不同任务；
-- Shannon 熵、Brier 价值、互信息、Holevo 信息、Landauer 功和 ATG 价格需要各自的任务与资源条件；
-- ATG 是指定表示/转换模型的价格层，不能直接当作普适焦耳成本定律。
+[Seven preprints](preprint/README.md) · [Code and dependencies](code/README.md) · [Downloads](packages/README.md) · [Verification report](docs/verification-report.md) · [Citation](CITATION.cff)
 
-因此，本项目把“统一”理解为**有类型的物理响应框架与条件映射**，而不是未经证明的单一信息标量或已经覆盖所有物理系统的终极理论。
+## Choose a starting point | 从哪里读起
 
-## 阅读顺序
+Start with **P0** for the physical question, **P3–P4** for quantum measurement, or **P6** for the mathematical synthesis. Each guide pairs its central findings with Chinese translations and points to the relevant pages in the original PDF.
 
-| 编号 | 主题 | 核心问题 | 原文 | 中文说明 |
-|---|---|---|---|---|
-| P0 | 物理记录与信息本质 | 物理相互作用留下的差异，何时仍能成为未来证据？ | [PDF](preprint/P0_Physical_Nature/P0_physical_nature_of_information.pdf) | [README](preprint/P0_Physical_Nature/README.md) |
-| P1 | 未知问题前的探测器设计 | 在未来问题、先验和目标未知时，探测器应保存哪些结构？ | [PDF](preprint/P1_Detector_Before_Question/P1_detector_before_question.pdf) | [README](preprint/P1_Detector_Before_Question/README.md) |
-| P2 | 来源审计与预测 | 记录能否区分真实测量与模拟，同时保留多少源预测能力？ | [PDF](preprint/P2_Record_Origin_and_Prediction/P2_record_origin_and_prediction.pdf) | [README](preprint/P2_Record_Origin_and_Prediction/README.md) |
-| P3 | Qutrit 测试曲线 | 完整的逐先验最优测试曲线，是否决定单载体固定测量的预测能力？ | [PDF](preprint/P3_Qutrit_Test_Curves/P3_qutrit_test_curves.pdf) | [README](preprint/P3_Qutrit_Test_Curves/README.md) |
-| P4 | 时间戳与量子记录 | 晚到的时间戳可以重新解释什么，又不能恢复什么？ | [PDF](preprint/P4_Timestamps_and_Quantum_Records/P4_timestamps_and_quantum_records.pdf) | [README](preprint/P4_Timestamps_and_Quantum_Records/README.md) |
-| P5 | RRT 与 ATG | 如何把记录、任务价值、未来问题和表示价格放进一个有限操作框架？ | [PDF](preprint/P5_Arithmetic_Tensor_Geometry/P5_towards_uti_atg.pdf) | [README](preprint/P5_Arithmetic_Tensor_Geometry/README.md) |
-| P6 | UTI through ATG | 如何系统组织统一信息理论、记录响应理论和 ATG 实现层？ | [PDF](preprint/P6_UTI_Through_ATG/P6_building_uti_atg.pdf) | [README](preprint/P6_UTI_Through_ATG/README.md) |
+| Paper | Question | Read | Recalculate |
+|---|---|---|---|
+| [P0](preprint/P0_Physical_Nature/) | Can a sampler predict the event it imitates? | [Guide](preprint/P0_Physical_Nature/README.md) · [PDF](preprint/P0_Physical_Nature/P0_physical_nature_of_information.pdf) | [One-bit lottery](code/P0_Records_and_Reset/README.md) |
+| [P1](preprint/P1_Detector_Before_Question/) | What should a detector save before the question arrives? | [Guide](preprint/P1_Detector_Before_Question/README.md) · [PDF](preprint/P1_Detector_Before_Question/P1_detector_before_question.pdf) | [Seven positions](code/P1_Detector_Design/README.md) |
+| [P2](preprint/P2_Record_Origin_and_Prediction/) | Can a record retain evidence of origin and lose a prediction? | [Guide](preprint/P2_Record_Origin_and_Prediction/README.md) · [PDF](preprint/P2_Record_Origin_and_Prediction/P2_record_origin_and_prediction.pdf) | [Audit and power](code/P2_Record_Audit/README.md) |
+| [P3](preprint/P3_Qutrit_Test_Curves/) | Can an entire guessing curve leave confidence unknown? | [Guide](preprint/P3_Qutrit_Test_Curves/README.md) · [PDF](preprint/P3_Qutrit_Test_Curves/P3_qutrit_test_curves.pdf) | [Qutrit endpoints](code/P3_Qutrit/README.md) |
+| [P4](preprint/P4_Timestamps_and_Quantum_Records/) | What can a timestamp recover after measurement? | [Guide](preprint/P4_Timestamps_and_Quantum_Records/README.md) · [PDF](preprint/P4_Timestamps_and_Quantum_Records/P4_timestamps_and_quantum_records.pdf) | [Clock resolution](code/P4_Timestamp/README.md) |
+| [P5](preprint/P5_Arithmetic_Tensor_Geometry/) | When is an uninformative prefix worth keeping? | [Guide](preprint/P5_Arithmetic_Tensor_Geometry/README.md) · [PDF](preprint/P5_Arithmetic_Tensor_Geometry/P5_towards_uti_atg.pdf) | [Ties and memory](code/P5_ATG/README.md) |
+| [P6](preprint/P6_UTI_Through_ATG/) | What does a joint audit cost in storage and work? | [Guide](preprint/P6_UTI_Through_ATG/README.md) · [PDF](preprint/P6_UTI_Through_ATG/P6_building_uti_atg.pdf) | [Four readings](code/P6_UTI_ATG/README.md) |
 
-## 七篇论文的统一主线
+## One example connects the series | 一个贯穿全系列的例子
 
-```text
-物理相互作用
-    -> 条件状态、相关与记录
-    -> 封存边界与允许的未来操作
-    -> 联合响应、可替换性与操作等价
-    -> 任务价值：预测 / 采样 / 审计 / 编码 / 量子判别 / 复位
-    -> 实现价格：档案 / 通信 / 几何表示 / 成功率 / 热力学功
-    -> 反例、复核代码和可执行实验
-```
+Imagine two lamps, A and B. Each flashes on half the trials. An instrument records a bit Y: one if the lamps disagree, zero if they agree. Suppose the lamps are independent and fair. An auditor checking Y against either lamp alone sees a fair bit independent of that lamp. A replacement that flips every Y passes both checks. Once the auditor compares both lamps with the record on the **same trial**, the replacement fails every time.
 
-### P0：先回答“什么是物理记录”
+**A new reference can expose an error that every previous check missed. | 新增一项联合参考，就能揭露此前每项检验都漏掉的错误。**
 
-P0 建立物理问题的起点。它区分物理写入、同一试次预测、来源证据和复位对象，并说明访问端口、时间顺序和量子环境会改变记录的可用内容。
+This example from P6 explains why the timing of a question matters. A detector designer has to anticipate which comparisons will be requested. An archivist has to decide which readings can safely be merged. A reader who wants a forecast needs to know how well the surviving differences predict the target. Those choices lead to different quantities even when the original apparatus stays fixed.
 
-### P1：把未来问题放进探测器设计
+## Seven findings that change what to save | 七项会改变记录策略的发现
 
-P1 研究写入发生时问题尚未公布的场景。核心是最坏方向的方差保留，而不是某个已知先验下的平均性能；七地址轮盘、三阶平衡和逐地址校准说明边缘对称不等于联合响应对称。
+### P0 · Matching frequencies leaves a prediction gap | 频率完全吻合，预测仍有差距
 
-### P2：把联合响应放到中心
+In the two-bit example, a public coin chooses one bit to store. A sampler reproduces all eight conditional event probabilities. A forecaster using the same record has mean squared error 7/32, compared with 6/32 for a reader who sees both inputs. A fresh sample can have exactly the right distribution without tracking the event that actually occurred.
 
-P2 证明来源审计与源预测可以分离。真实测量和模拟可以有相同边缘分布，但同一试次的记录—报告联合关系不同；压缩标签可以保留来源证据，却损失源预测。这个结果要求统一框架保存具名联合响应，而不是只保存直方图。
+**Keep the trial pairing when the task is to predict the actual event. | 如果目标是预测本次真实事件，就要保留同一次试验中的配对关系。**
 
-### P3：拒绝把最优包络当成完整测量
+### P1 · A detector can pass all standard pair tests and still miss its target | 通过全部标准配对测试的探测器仍可能失准
 
-P3 的 qutrit 反例说明：每个先验都允许单独优化时得到的完整判别曲线，不能唯一确定一台固定 POVM 对新载体的后验置信度和 Brier 价值。统一对象必须保存“操作—响应”关系、测量兼容性和访问权限。
+Seven rotating settings achieve the design value on all 21 standard position pairs. Change only the frequencies of other positions and a gap appears. Under the specified noise and prior constraints, the optimal schedule requires all 35 triples.
 
-### P4：把时序和返回信道纳入信息定义
+**How well a reading separates two positions depends on which other positions can produce it. | 同一个读数对两个目标位置的区分能力，取决于还有哪些位置能产生它。**
 
-P4 说明晚到时间戳可以改变读数的条件解释，却不能创造测量已经抹掉的区别。它还把经典读出性能与量子载体返回保真度区分开来：同样的读数统计不一定对应同一个返回通道。
+### P2 · Evidence of origin and prediction can come apart | 来源证据与预测能力可以分离
 
-### P5：从多个构件走向操作框架
+Two compressed records each retain 14/15 of the full ability to distinguish measurement from simulation. For one chosen contrast between inputs, one record keeps 196/225 of the original explained variance. The other keeps zero.
 
-P5 把替换、共同写入、未来后缀、来源审计、Brier/互信息/理想复位、量子共同读出和 ATG 表示价格放入一套有限操作模型。它展示了一个固定记录如何在不同任务下得到不同的价值和价格。
+**A strong aggregate audit score can hide a complete blind spot. | 总体审计得分很高，某个方向的预测力仍可能完全丧失。**
 
-### P6：形成 UTI/RRT–ATG 的系列母稿
+### P3 · An exact guessing curve can omit confidence | 精确的猜测曲线仍可能遗漏置信程度
 
-P6 将前六篇组织为 `UTI`、`Record-Response Theory (RRT)` 和 `Arithmetic Tensor Geometry (ATG)` 三层。RRT 负责有限接口、响应标签、替换和组合；ATG 负责指定网络和算术精度下的表示价格。P6 同时明确：3B 依赖外部算术假设，3I 的原证明需要修补，ATG 价格不能直接解释为普适物理能耗。
+For a particular family of three-level quantum systems, the best guessing probability agrees at every prior. Yet the best reduction in squared forecast error on one fresh carrier ranges from 1/8 to 2/15. The curve allows a different optimal measurement at each prior.
 
-## 统一框架：定义、命题与退化
+**An archive of best scores need not tell us what one measurement can predict. | 最优成绩的完整档案未必能告诉我们一次测量能预测到什么程度。**
 
-更精确的数学路线图见[统一理论路线图](docs/unified-theory-roadmap.md)。贯穿七篇的对象可写成一组有名字的未来响应：对物理历史或封存记录 `h`，在每个允许的后续操作 `c` 下记录联合分布 `P_h^c`，并同时登记参考、时序、控制权限、误差和资源。
+### P4 · A late clock can change the interpretation of a reading | 晚到的时间标签能改变读数的含义
 
-接口相对的操作距离可定义为：
+On a lossless half turn, a detector with two saved outcomes has a blind angle even with exact late timing. With three saved outcomes, increasing the number of equal time intervals from two to four raises the worst-case gain from 25% to about 42.7% of the exact advance-time benchmark.
+
+**Timing can reverse a reading’s interpretation. It cannot recreate a contrast absent from that reading. | 时间信息能反转读数的解释，却无法重建读数中已经消失的差异。**
+
+### P5 · A neutral prefix can matter later | 当前不提供证据的前缀，日后仍有用
+
+Draw from a probability vector whose hidden permutation stays fixed. In the three-letter example, the first two draws carry no evidence about the permutation’s parity. The third can reveal a difference when read together with them. A memory that stores only the present forecast may discard what a future update requires.
+
+**Merge two histories only if every permitted continuation preserves the answers that matter. | 合并两段历史之前，要确认每种允许的后续操作都会保留任务所需的答案。**
+
+### P6 · A larger archive can save less work | 更大的档案可能节省更少的功
+
+Now replace the binary display with four equally probable readings. Each lamp is still fair for every reading. The display no longer reports a definite parity: each reading specifies a probability that the lamps disagree. The joint audit has to distinguish each different probability. A controller resetting the reading has just one pair of lamp outcomes as evidence.
+
+| Disagreement probabilities by reading | Extra archive rate (bit/reading) | Ideal reset saving in units of $k_B T\ln 2$ |
+|---|---:|---:|
+| 0, 0, 1, 1 | 1 | 1 |
+| 0.3, 0.4, 0.6, 0.7 | 2 | 0.073879 |
+
+**The extra archive rate doubles from 1 to 2 bits per reading, yet the ideal reset saving falls from 1 to about 0.074 bit equivalents. | 每次读数的新增档案率从 1 比特增至 2 比特，理想复位节省却从 1 降至约 0.074 比特当量。**
+
+## What the proposed theory unifies | 这套理论尝试统一什么
+
+The **Unified Theory of Information (UTI)** programme starts with a physical interaction. **Record-Response Theory (RRT)** describes which distinctions remain testable at a specified point in time. **Arithmetic Tensor Geometry (ATG)** studies the resources required to represent selected responses across a network. The following three questions keep those claims separate.
+
+### Which records are interchangeable? | 哪些记录可以互换？
+
+Fix the accessible systems, the order of disclosure and the allowed controls. Call this specification $\Gamma$. For a history $h$ and a permitted experiment $c$, let $P_h^c$ be the joint distribution of its visible outcomes, including the references it can inspect. Compare two histories by
 
 $$
 d_\Gamma(h,h')=\sup_{c\in\mathcal C_\Gamma}\operatorname{TV}(P_h^c,P_{h'}^c).
 $$
 
-当距离为零，两个历史在当前声明的操作菜单下不可区分。增加联合参考、量子载体访问或新的时间操作，可能细化等价类。这个对象保留“记录能支持什么”，却不替读者选择唯一目标函数。
+Total variation (TV) is the largest difference in probability assigned to any event. Zero distance means no allowed experiment separates the histories. The lamp example shows how adding a joint test can change that answer. For a fixed finite menu, P6 groups readings by the conditional distribution of each reference given the reading. A blind replacement must preserve both the reading distribution and these groups to pass every registered test exactly.
 
-在不同任务中，同一个响应对象可以投影成不同量：
+### What is a distinction worth? | 一项差异有多大价值？
 
-| 投影 | 典型数学量 | 额外条件 |
-|---|---|---|
-| 预测 | Brier 风险差、对数损失/条件互信息 | 目标、先验、评分规则和读出固定 |
-| 统计编码 | Shannon 熵、率失真、信道容量 | iid 源、块长、误差或失真标准 |
-| 量子判别 | 迹距离、Holevo 信息、测量可达值 | cq 系综、允许 POVM、返回/辅助权限 |
-| 复位 | 条件熵、自由能或 Landauer 下界 | 同一目标寄存器、热浴、端点和循环控制 |
-| 多站实现 | 通信率、非负秩、ATG/渐近谱 | 网络、局部操作、精度、通信和失败规则 |
+For prediction, compare the lowest expected loss with and without the record under the same prior. For coding, specify what the decoder must recover. For physical work, name the register and the bath. These choices connect the series to familiar results:
 
-这些量通过条件定理彼此约束，但没有一个普适严格保序标量能同时代表全部任务。P2 的联合来源审计、P3 的 qutrit 曲线、P5 的重建曲线和 P6 的四读数例共同展示了这种分离。
+| Question | Quantity and conditions |
+|---|---|
+| How much more accurate is a probability forecast? | For a binary event, Brier gain is the reduction in mean squared error. With logarithmic loss in bits, the gain from an additional observation is conditional mutual information. |
+| How many bits must be sent? | For a finite independent and identically distributed source, lossless coding approaches its Shannon entropy per symbol. A controlled discrete memoryless channel has capacity $\max_{p(x)} I(X;Y)$ under the usual reliability criterion. |
+| What can a quantum measurement reveal? | The Holevo quantity bounds the mutual information available from measuring an ensemble. A single allowed measurement need not reach the bound. |
+| How much work can side information save? | With reversible isothermal control of a degenerate register $Y$, adding retained reference $B$ to $A$ saves $k_B T\ln 2\,I(Y;B\mid A)$ in the ideal mean reset work. Here $T$ is the absolute bath temperature. |
 
-## P0–P6 对第一性物理起点的分工
+P5 gives a precise connection: for a fixed binary experiment, the peak of the loss in guessing accuracy across priors determines reconstruction error. Two differently weighted areas give the losses in Brier gain and mutual information. P3 shows why changing the measurement at every prior matters to that argument.
 
-P0 追问一段物理历史怎样在另一系统留下仍可读的差别；P1 把未来未知问题转化为提前设计记录的约束；P2 要求把同一试次的记录和参考作为联合律比较；P3/P4 加入非对易读出、时间开放顺序和载体返回；P5/P6 再把有限响应映射到编码、决策、网络和热力学价格。主线保留“信息从物理相互作用出发”，也要求逐层说明推导所需的额外假设。
+### What does it cost to share the response? | 共享同一种响应需要多少资源？
 
-因此，P0–P6 已搭成一个有数学内容的**有限操作统一框架**。尚未完成的是更强的普适定理：从一套经过证明最小的物理公理同时推出全部经典、量子、热力学、算法和语义理论，并在同一设备上完成跨层实验验证。完整差距和先后路线见[独立评审](docs/independent-review.md)与[项目审计](docs/project-audit.md)。
+For a triangular network, P6 compares sending a message with representing a stochastic map by local linear operations on tensors. On a unit triangle with no shared seed, an additional bit of response labels adds one length-bit to the communication price and half a length-bit to the unrestricted representation price in the stated model (R8).
 
-## 代码与复核
+**Communication counts transmitted bits. ATG counts the dimensions used to represent the response. Neither gives the device’s energy consumption. | 通信成本按传输的比特计，ATG 表示成本取决于表示响应所需的维数。两者都不能直接给出设备能耗。**
 
-### 代码目录
+> **The papers share a way to specify a record. Different tasks can rank the same records in opposite orders. | 七篇论文共用一套描述记录的方法。任务不同，对同一组记录的排序就可能相反。**
 
-- [P0 代码状态](code/P0_Records_and_Reset/README.md)
-- [P1 代码状态](code/P1_Detector_Design/README.md)
-- [P2 代码状态](code/P2_Record_Audit/README.md)
-- [P3 代码状态](code/P3_Qutrit/README.md)
-- [P4 代码状态](code/P4_Timestamp/README.md)
-- [P5 代码状态](code/P5_ATG/README.md)
-- [P6 代码状态](code/P6_UTI_ATG/README.md)
-- [统一有限复核脚本](code/P7_Unified_Framework/README.md)
+## Evidence and open questions | 证据与开放问题
 
-当前工作区能够直接归档的复核程序主要来自 P6/UTI 后续版本和项目评审包。P0–P4 的原文代码状态以各自 `code/*/README.md` 为准；没有在本地找到的原作者源码不会被伪造补齐。有限脚本通过只能验证有限模型、数值恒等式或反例，不能替代渐近证明和物理实验。
+The preprints develop a finite operational theory. P2 includes a replay of public image data. No experiment in the series tests the full chain from writing to reset on one device.
 
-### 打包文件
+**The scope is a finite operational theory of records. A universal derivation from minimal physical axioms remains open. | 目前的结论适用于有限的记录与操作模型。从最小物理公理推出普适理论仍是开放问题。**
 
-见 [packages/README.md](packages/README.md)。ZIP 包只包含本项目实际存在、可再分发或明确标注为复核脚本的文件；不会把不在本地的原作者代码写成“已包含”。
+**Two reading notes affect interpretation. | 两处核读提示会影响结论的解读。** [P3](preprint/P3_Qutrit_Test_Curves/README.md) discusses a signed-mean estimator and bias-dependent variance. [P6](preprint/P6_UTI_Through_ATG/README.md) separates the external assumption behind Theorem 3B from the proof gaps in Theorem 3I. The PDFs remain unchanged. [P7 working notes](docs/working-theory/P7_Complete_Framework/README.md) are later research material, separate from the seven preprints.
 
-## 研究状态与开放问题
+[Scope and corrections](docs/project-audit.md) · [Research roadmap](docs/unified-theory-roadmap.md) · [Related work](references/related_theorems.md) · [PDF manifest](docs/source-manifest.csv)
 
-当前最重要的未完成工作不是再增加术语，而是完成以下可检验闭环：
+## Run a check | 运行一个复核示例
 
-1. 将 P6 的高风险 ATG/联合价格命题拆成独立的表示、量子制备、经典生成和外部试次锚定命题；
-2. 修补 P3 的带符号样本均值、共同偏置方差和估计量表述；
-3. 修补 P6-3I：整体 TV 趋零不能推出整串标签完全相同，需要 Hamming 邻域和非典型行成本；
-4. 在同一装置中测量写入、旧审计、新参考、预测、记录保持、复位功和失败重试；
-5. 逐定理查新，区分本系列真正的新命题、标准定理和已有作者版本的延续。
+From the repository root, the following example uses only the Python standard library:
 
-更多说明见 [项目审计](docs/project-audit.md) 和 [统一理论路线图](docs/unified-theory-roadmap.md)。
+```bash
+python code/P0_Records_and_Reset/check.py
+```
 
-## 引用与版本
+For all seven examples and the five follow-up scripts, see the [code index](code/README.md). The checks reproduce selected calculations. The [download guide](packages/README.md) explains what each ZIP contains and how to verify its checksum.
 
-- 项目引用信息：[CITATION.cff](CITATION.cff)
-- 论文来源清单：[source-manifest.csv](docs/source-manifest.csv)
-- 论文与理论映射：[seven-paper-map.md](docs/seven-paper-map.md)
-- 相关领域定理入口：[related_theorems.md](references/related_theorems.md)
-- NatSci-Writing-skills：`v1.5.2.0`，用于本项目说明的结构、证据分层、非过度声称和发布前检查。
+## Citation and reuse | 引用与使用
 
-## 许可
-
-本仓库当前未替作者或出版社指定许可证。除非各文件另有明确许可，原始论文 PDF、图件和代码仍按其原作者/来源的权利状态处理。对仓库做再分发、改编或商业使用前，请先确认对应论文和代码的许可。
+Cite the specific paper by Chuanyang Liu when discussing its results. [CITATION.cff](CITATION.cff) describes the collection. The repository supplies no single license covering every paper and script. Check the rights for the material you intend to reuse.

@@ -1,38 +1,39 @@
-# P2｜Can a Physical Record Distinguish a Measurement From a Simulation?
+# P2 · Can a Physical Record Distinguish a Measurement from a Simulation? | 物理记录能区分真实测量和模拟吗？
 
-**原题**：*Can a Physical Record Distinguish a Measurement From a Simulation? A Record Can Preserve Evidence of Origin While Losing a Prediction*  
-**中文定位**：来源审计、同一试次联合响应、标签压缩与预测能力  
-**原始文件**：[P2 PDF](P2_record_origin_and_prediction.pdf)
+*A Record Can Preserve Evidence of Origin While Losing a Prediction* | *记录可以保留来源证据，同时失去对某个问题的预测能力*
 
-## 背景与问题
+Chuanyang Liu · [PDF · 24 pages](P2_record_origin_and_prediction.pdf) · [Code guide](../../code/P2_Record_Audit/README.md) · [Python check](../../code/P2_Record_Audit/check.py)
 
-模拟器可以复制真实测量的单独输出分布。仅看报告的边缘直方图，后来的观察者可能无法判断报告来自真实测量还是独立模拟。P2 研究更严格的问题：如果记录标签和报告来自同一试次，联合分布能否留下来源证据？压缩标签后，来源审计能力和源预测能力会怎样变化？
+> **This paper finds two ways to retain 14/15 of the audit value. One loses all predictive power for a chosen contrast; the other keeps 196/225 of its explained variance. | 本文给出两种都保留 14/15 审计价值的方案。对同一个指定差异，前者完全失去预测力，后者保留原可解释方差的 196/225。**
 
-## 模型
+## Why keep the trial pairing? | 为什么要保留同一次试验的配对关系？
 
-源输入为有限变量 `U`，探测器记录包含设置和读数 `Z=(R,M)`。档案员在报告到来前把 `Z` 压缩成标签 `W`。真实路线的报告依赖同一试次源输入，模拟路线可以依据记录或独立重抽样本生成报告。审计者只能看到 `(W,V)`，因此来源问题本质上是联合响应问题。
+Suppose a detector and a simulator report the same frequencies for every source setting. A reader sees only a report. What other evidence could reveal which route produced it?
 
-## 主要结果
+The archivist keeps a tag from the original detector record before the report arrives. The real route draws a fresh event from the source input. The simulator generates a report from the record. Even when the report frequencies agree, the simulator can leave a different association between tag and report.
 
-- 真实测量和模拟器可以拥有相同的边缘输出，却因记录—报告的同一试次配对不同而被联合审计区分。
-- 隐藏的独立重抽样本会使来源审计差异按线性比例下降，而源预测价值可能按平方或其他比例下降。来源证据与预测能力不是一个“完整度百分比”。
-- 无损来源审计只需保留适当的响应标签，不一定要保留全部原始读数；但标签成本取决于允许审计的设置族和联合测试。
-- 两个记录可以有相同的互信息和完整审计值，却需要不同的无损标签数；预测风险不能决定档案价格。
-- 近乎无损的平均审计不能保证每个方向都可预测。一个记录可以保留大部分平均审计价值，却让某个特定方向完全不可读。
-- 公开 optical digits 示例是计算例，差异区间包含零，不能解释为已证明某种标签方案更优。
+The auditor sees these two values together. P2 asks how reliably a single test can distinguish the routes against any simulator meeting the calibration tolerance. A second reader uses the tag to predict the source. Those readers evaluate different properties of the same archive (pp. 2–4, Appendix A1).
 
-## 通俗解释
+## Breaking the pairing affects the two tasks at different rates | 打乱配对对两类任务的影响不同
 
-“像不像真实测量”问的是记录与报告是否保持同一试次关系；“能不能预测源”问的是记录是否保留关于源输入的条件差异。这两个问题看起来相近，实际可以分离。P2 说明统一信息理论必须记录联合响应、试次身份和访问顺序，而不能只看每个端口单独的分布。
+At exact calibration, replace the archived tag with an independent draw from its own distribution on a fraction $p$ of trials. Hide the replacement flag. The audit advantage over guessing scales by $1-p$. The explained variance of each source target scales by $(1-p)^2$ because the deviation of its posterior mean from the prior mean shrinks before squaring. At half replacement, half the audit advantage survives and only a quarter of the explained variance remains.
 
-## 与系列后续论文的关系
+**The evidence lies in how the two columns line up. Shuffling can leave each histogram intact. | 证据来自两列数据如何逐次对应。打乱配对可以保留每一列的直方图。**
 
-P2 是 P0 的来源证据问题和 P1 的未来任务设计之间的桥梁。它直接支撑后续框架中的响应标签、来源债、多任务价值向量和“边缘相同不等于联合相同”原则。P5/P6 的记录响应理论把这一思想推广到多参考、量子参考和网络实现。
+## A high audit score can hide a blind direction | 较高的审计得分可以掩盖预测盲区
 
-## 适用范围与限制
+The sixteen-input Hadamard example has fifteen equally weighted contrasts. One tag rule replaces the sign on a single row with a fair coin. A second weakens every row equally. Both retain 14/15 of the full audit value. On the affected contrast, the first rule keeps zero explained variance and the second keeps $(14/15)^2=196/225$ of the original value (p. 10, A13).
 
-模型主要是有限经典概率系统。模拟器集合、标签成本、误差标准和来源审计能力都依赖预先声明的允许操作。来源审计差异不能自动解释为因果来源识别；它只说明在指定联合测试下两条路线可区分。量子来源、非经典模拟和实际存储能耗需要单独建模。
+The storage question also depends on the design. On p. 6, the Hadamard schedule and the family of all balanced splits match in squared prediction risk and full audit value. At zero tolerance with 16 addresses, 6,435 equiprobable setting indices and the stated noise parameters, preserving the full audit takes 5 versus 14 fixed-length bits. The auditor has no separate copy of the setting.
 
-## 代码与数据状态
+**With equal prediction risk, the two designs need 5 and 14 bits respectively to retain the full audit value. | 即使预测风险相同，完整保留审计能力所需的定长标签仍可分别为 5 和 14 比特。**
 
-原文说明唯一外部数据是 scikit-learn optical digits，并提到附带 Python 包、固定切分、验证脚本和绘图代码。当前工作区没有取得该源码包；公开数据的 P2 计算例不被本仓库重新包装成实验数据。[P2 代码状态](../../code/P2_Record_Audit/README.md) 说明实际可复核范围。
+## The image replay leaves the accuracy difference unresolved | 图像重放未能判定准确率差异
+
+On 897 held-out optical digit images, the fitted six-tag rule exceeded the two-tag rule by 0.1369 percentage points. The nominal 95% Hoeffding interval ran from −2.46 to 2.73 percentage points (Table 3, p. 11). **The interval includes zero and establishes neither superiority nor equivalence. | 区间包含零，既未证实六标签更优，也未证实两种方案等效。** The separate paired study on p. 13 is a proposal: its calculated power is 88.33% for 473 pairs and 90.03% for 499 pairs.
+
+> **Key insight: A route test can distinguish the specified models without identifying a unique causal history. Test every source contrast that the archive must preserve. | 核心洞见：检验能区分指定的生成模型，却未必能唯一追溯因果历史。档案必须保留的源差异应逐项检验。**
+
+## What to check | 如何复核
+
+The independent script checks the contrast arithmetic and the paired-study design. The original image replay used scikit-learn’s optical digits and a separate replication package. The script does not recreate that split or refit the model. P3 asks a related question about quantum archives: what does an entire curve of correct guesses leave out?

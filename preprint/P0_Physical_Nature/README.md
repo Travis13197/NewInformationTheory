@@ -1,51 +1,45 @@
-# P0｜Some Thoughts on the Physical Nature of Information
+# P0 · Some Thoughts on the Physical Nature of Information | 关于信息物理本质的几点思考
 
-**原题**：*Some Thoughts on the Physical Nature of Information: The Observer Is the Creator of Record*  
-**中文定位**：信息的物理本质、记录形成、同一试次预测、量子访问端口与复位价值  
-**原始文件**：[P0 PDF](P0_physical_nature_of_information.pdf)
+*The Observer Is the Creator of Record* | *观察者是记录的创造者*
 
-## 背景与问题
+Chuanyang Liu · [PDF · 38 pages](P0_physical_nature_of_information.pdf) · [Code guide](../../code/P0_Records_and_Reset/README.md) · [Python check](../../code/P0_Records_and_Reset/check.py)
 
-一张照片可以长期保留一次曝光留下的痕迹，一份复制件也可以保留同样的图案。但复制件是否仍然保留关于原始来源的证据？一个记录能否在问题尚未提出时同时支持采样和预测？如果后来才打开时间、环境或参考系统，原记录的含义会不会改变？
+> **This paper shows how one stored bit can reproduce every requested event probability yet lose accuracy when forecasting the actual event. | 本文说明，只存一比特就能精确复现各项事件概率，却会在预测本次真实事件时损失精度。**
 
-P0 从这些问题出发，提出一个操作性物理观点：物理相互作用在载体或关联中留下差异；当接触结束后，某个合法的未来操作仍能把这种差异转化为可检验的响应差别时，记录就携带了相应的信息。
+## What does a copy preserve? | 复制件保留了什么？
 
-## 核心模型
+An old photograph suggests that a star brightened overnight. A scratch at the star’s position would survive copying just as faithfully. A second copy tells us what the plate shows. What would tell us whether the star brightened?
 
-论文区分写入、预测、来源证据和复位四种关系。经典部分使用源变量、物理写入核、读出核和晚到查询；量子部分使用系统、指针和环境标记的联合态；热力学部分指定被复位的寄存器、侧信息和热参照。
+An exposure log identifies the night to check. Light collected independently that night gives the reader another way to test the observation. Each comparison needs a physical link to the event, and the reader has to know which errors the two observations share.
 
-一个重要的有限模型是：两个独立源比特先产生记录，查询索引在记录封存后才公布。一个有限经典记录可以改善同一试次外部事件的平方预测，但不能达到完整源输入所允许的预测能力。论文还比较了“正确生成一个分布”和“预测这一试次实际发生的事件”，二者不是同一任务。
+P0 calls a system an observer when its interaction with a source leaves a record. To make that idea testable, the paper separates two assignments: generate a sample with the right probability, or forecast an event that a referee generates independently on the same trial.
 
-## 主要结果
+## One bit reproduces all eight sampling laws | 一个比特复现了全部八种采样分布
 
-- 记录的可用内容相对于未来操作集合定义，不能从单个输出直方图反推出完整生成历史。
-- 复制一份读数可以复制原有误差，却不一定增加来源证据；独立重新测量可能改变误差统计，但不保留同一试次关联。
-- 量子环境可能保存经典指针丢失的相位关系。只访问局部指针、访问指针与部分环境、访问完整系统，会得到不同的可区分度。
-- 问题在测量前还是测量后公开，会改变可实现的任务价值。固定读出不能自动达到问题公开后才可选择的最优测量。
-- 理想复位功取决于真正被复位的寄存器以及控制器可用的侧信息；同样的输出边缘分布不保证同样的复位价值。
+Two independent fair bits arrive. A public coin chooses which bit to save. Only after storage does an independent query select one of the two positions. The referee’s event has probability 3/4 if the requested bit is one and 1/4 if it is zero. When the position matches, the sampler returns the saved bit. Otherwise it flips a fresh coin. Averaging over the public coin gives exactly the required probability for each of the four inputs and both queries (p. 4, S1).
 
-## 通俗解释
+**A correct sample still leaves uncertainty about this trial. | 采样分布完全正确，本次事件仍有不确定性。** The best probability report on a miss is 1/2. On a hit it is 1/4 or 3/4. The Brier risk is the mean of the squared difference between that report and the actual zero-or-one event. Smaller values indicate better forecasts.
 
-P0 的重点不是把观察者意识说成创造客观世界，而是强调“记录的创造者”是实际参与写入、保存和定义读出边界的物理装置。信息不是脱离系统边界的抽象数字；它是某种过去差异在未来实验中仍能造成响应差别的能力。
+| What the forecaster sees | Mean squared error |
+|---|---:|
+| Query alone | 8/32 |
+| Query, public coin and one saved bit | 7/32 |
+| Query and both source bits | 6/32 |
 
-## 与系列后续论文的关系
+**The saved bit captures half the improvement in squared error: risk falls from 8/32 to 7/32, compared with 6/32 for both inputs. | 这个比特保留了平方误差改善量的一半：风险从 8/32 降至 7/32，掌握完整输入时则为 6/32。**
 
-P0 提供整个系列的物理问题和术语基础：
+The stored bit gains about 0.094361 bit under logarithmic scoring relative to the blind forecast. The sampler and forecaster can use different readouts of the same record. Box 1 on p. 7 asks what changes if a single displayed probability has to serve both purposes.
 
-```text
-物理相互作用 -> 记录/关联 -> 未来问题 -> 联合响应 -> 任务价值 -> 复位或实现代价
-```
+## Access to the environment changes the phase test | 能否访问环境会改变相位判别能力
 
-P1 把“未来问题尚未知道”变成探测器设计问题；P2 把联合响应用于来源审计；P3/P4 将操作集合扩展到量子测量和时间参考；P5/P6 才进一步整理成 RRT/UTI–ATG 框架。
+A pointer can identify a branch while revealing nothing about whether the preparation retained phase coherence. In the balanced cat-box model, compare a coherent preparation with its dephased mixture. Let $g$ be the absolute overlap of the two environmental marks. The trace distance is zero at the meter alone, $g/2$ for the cat and meter together, and $1/2$ under coherent control of the entire specified box with a phase reference (Fig. 3, S8). Each value names a different set of systems the reader controls.
 
-## 适用范围与限制
+## Erasing the sample and erasing the event cost different amounts | 擦除生成样本与擦除真实事件的代价不同
 
-P0 不是从无前提公理推出全部量子力学的证明，也没有证明 Shannon 熵、量子信息和热力学功是同一个标量。量子结论依赖可访问系统、相位参考和指定的仪器；热力学结论依赖热浴、端点、控制器和复位协议。文中的实验部分主要是理论模型、有限计算和拟议方案，不是本项目新采集的实验数据。
+Even with identical sampling laws, the reader helped generate the sample. Given the same stored bit, coin and query, the conditional entropy is 0.5 bit for the generated sample and about 0.905639 bit for the referee’s event. For degenerate registers under ideal reversible isothermal control, this gap adds $0.405639\,k_B T\ln 2$ to the minimum mean work of resetting the event (S10). Here $T$ is the bath temperature and $k_B$ is Boltzmann’s constant. The comparison excludes restoring the controller.
 
-## 代码与数据状态
+> **Key insight: A copy preserves a mark. An independent observation can test an inference drawn from that mark. | 核心洞见：复制保留痕迹，独立观测则能检验人们根据痕迹作出的推断。**
 
-原文指向外部分析仓库：`https://github.com/Travis13197/physical-information-records`，并提到 `Computational_materials.zip`。本仓库只归档 PDF，不复制未在本地取得的外部源码或数据；[P0 代码状态](../../code/P0_Records_and_Reset/README.md) 记录了这一点。
+## What to check | 如何复核
 
-## 证据提示
-
-本说明中的公式和结论以原始 PDF 为准。理论模型、有限数值、公开数据复算和真实实验应分别理解；不要把“提出实验”读成“已经完成实验”。
+The independent script enumerates all eight sampling laws and checks the forecast risks. The paper names [physical-information-records](https://github.com/Travis13197/physical-information-records) and `Computational_materials.zip` on p. 15. The script here covers the finite lottery only. P1 takes up the design question: what should the detector save when it cannot anticipate the query?

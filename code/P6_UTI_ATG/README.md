@@ -1,7 +1,20 @@
-# P6 代码状态
+# P6 · Joint references | 联合参考
 
-P6 原文声明 v3.0 复现包包含继承的有限检查程序、响应组合、dyadic coefficient grids 和 cut-minor 的 exact-arithmetic audit。当前本地没有发现与原文完全一致且可确认版本的完整 v3.0 发行包。
+> [Paper guide](../../preprint/P6_UTI_Through_ATG/README.md) · [PDF](../../preprint/P6_UTI_Through_ATG/P6_building_uti_atg.pdf) · [Source](check.py)
 
-本仓库将后续版本中的脚本归档在 [P7_Unified_Framework](../P7_Unified_Framework/)，并在脚本头部和项目文档中保留其来源性质。它们用于有限核、LP、反例、算术网格和模型数值检查，不证明渐近定理、外部假设 AT 或真实物理实现。
+> **The extra rate rises from 1 to 2 bits per reading while the ideal reset saving falls from 1 to 0.073879 bit equivalents. | 每次读数的新增档案率从 1 比特升至 2 比特，理想复位节省从 1 降至约 0.073879 比特当量。**
 
-`check.py` 复算 P6 四读数例子 `(1 bit, 1 bit)` 与 `(2 bits, 0.07387925 bit-equivalents)` 的价值反序，并对单位置翻转样例直接计算可见联合律 TV 随块长下降、而整串标签始终不相同。运行需要 NumPy、SciPy：`python check.py`。这只是一个有限诊断反例，不证明 3I 的完整修订定理。P6 3I 原证明风险、3B 外部假设和后续 J 分拆责任见 [P6 中文说明](../../preprint/P6_UTI_Through_ATG/README.md)。
+## Run locally | 本地运行
+
+The numerical calculation requires NumPy and SciPy. Run the following commands in this directory with Python 3.12. Keep assertions enabled so that mismatches stop the calculation.
+
+```bash
+python -m pip install numpy scipy
+python check.py
+```
+
+## What the script tests | 脚本检验什么？
+
+The first check uses the four rows from pages 19–20. The second flips one bit at a uniformly chosen site in each block and compares the reported string with a noisy reference. Each reference bit has error rate 1/4. At length 1,024 the visible pairs have total variation distance about 0.01439. The strings always differ. This tests a step in the proof of 3I on page 83. It leaves the proposed price formula and the external hypothesis AT open. See page 114 for the original v3.0 bundle.
+
+**Scope: independent finite check, separate from the paper’s original software. | 范围：独立的有限算例复核，与原论文的配套软件分开。**

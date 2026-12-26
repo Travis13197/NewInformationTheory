@@ -1,7 +1,19 @@
-# P0 代码状态
+# P0 · Sampling and prediction | 采样与预测
 
-原论文指向外部仓库 `https://github.com/Travis13197/physical-information-records` 和 `Computational_materials.zip`。当前本地项目没有取得可核验版本，因此本目录不放伪造源码。
+> [Paper guide](../../preprint/P0_Physical_Nature/README.md) · [PDF](../../preprint/P0_Physical_Nature/P0_physical_nature_of_information.pdf) · [Source](check.py)
 
-- 原文状态：理论模型、有限计算和拟议实验；没有本项目新实验数据。
-- 可复核入口：原始 PDF 的 Data and code 段落。
-- 本项目复核：`check.py` 精确枚举论文两源位、半可见度例子，核对 8 个输入/查询事件的采样概率及 Brier 风险 `1/4, 7/32, 3/16`；并计算 0.09436094 bit 对数收益。该程序按本项目导读重新实现，不是 P0 原作者代码，也不构成完整 P0 复现。运行：`python check.py`。
+> **One bit reproduces all eight sampling laws. The forecast risk is 7/32, versus 6/32 with both inputs. | 一个比特复现八种采样分布，预测风险为 7/32，掌握完整输入时为 6/32。**
+
+## Run locally | 本地运行
+
+The check uses only the Python standard library. Run the following commands in this directory with Python 3.12. Keep assertions enabled so that mismatches stop the calculation.
+
+```bash
+python check.py
+```
+
+## What the script tests | 脚本检验什么？
+
+The script enumerates two independent fair bits, the query and the public choice of stored position. It checks the sampler exactly and computes the log-score gain of about 0.094361 bit. The sampling rule appears on page 4 and in S1. The paper links to [physical-information-records](https://github.com/Travis13197/physical-information-records) and names `Computational_materials.zip` on page 15. That original package is separate.
+
+**Scope: independent finite check, separate from the paper’s original software. | 范围：独立的有限算例复核，与原论文的配套软件分开。**

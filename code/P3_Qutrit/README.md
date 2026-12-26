@@ -1,7 +1,20 @@
-# P3 代码状态
+# P3 · Qutrit predictions | 三能级量子预测
 
-P3 原文说明图件和协议基准由理论计算、图件数值和验证脚本生成。当前本地没有取得原作者完整源包。
+> [Paper guide](../../preprint/P3_Qutrit_Test_Curves/README.md) · [PDF](../../preprint/P3_Qutrit_Test_Curves/P3_qutrit_test_curves.pdf) · [Source](check.py)
 
-统一复核材料可以检查部分 qutrit 参数、SLD 读出、测试曲线端点和有限样本公式；运行入口见 [P7 统一有限复核](../P7_Unified_Framework/README.md)。这些检查不能验证所有 qutrit 分类证明，也不能代替真实量子实验。
+> **The endpoint curves agree at 1,001 priors. Their single-carrier gains are 1/8 and 2/15. | 两条端点曲线在 1,001 个先验点上吻合，单载体增益分别为 1/8 和 2/15。**
 
-`check.py` 在一千零一个先验点上比较论文 qutrit 构造的两个端点曲线，核对 Brier 增益 `1/8` 和 `2/15` 及中点最坏半径 `1/240`。这是网格计算和有限代数检查，不替代全曲线解析证明。运行需要 NumPy：`python check.py`。原稿估计量和偏置问题见 [P3 中文说明](../../preprint/P3_Qutrit_Test_Curves/README.md)。
+## Run locally | 本地运行
+
+The numerical calculation requires NumPy. Run the following commands in this directory with Python 3.12. Keep assertions enabled so that mismatches stop the calculation.
+
+```bash
+python -m pip install numpy
+python check.py
+```
+
+## What the script tests | 脚本检验什么？
+
+For each pair of states, the script checks that the matrices have unit trace and no negative eigenvalues beyond rounding error. It then compares their guessing curves on a grid. The script solves for the best Brier gain and checks the four-slot trace formula at both endpoints. The midpoint error is 1/240. See Theorem 4 and Appendix C for the proof between grid points.
+
+**Scope: independent finite check, separate from the paper’s original software. | 范围：独立的有限算例复核，与原论文的配套软件分开。**

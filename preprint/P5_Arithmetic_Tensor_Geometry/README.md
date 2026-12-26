@@ -1,55 +1,52 @@
-# P5｜Towards a Unified Theory of Information
+# P5 · Towards a Unified Theory of Information | 走向统一信息理论
 
-**原题**：*Towards a Unified Theory of Information: An Operational Framework Based on Arithmetic Tensor Geometry*  
-**中文定位**：共同写入、未来任务、记录响应、重建曲线、量子读出与算术张量几何  
-**原始文件**：[P5 PDF](P5_towards_uti_atg.pdf)
+*An Operational Framework Based on Arithmetic Tensor Geometry* | *基于算术张量几何的操作性框架*
 
-## 背景与问题
+Chuanyang Liu · [PDF · 77 pages](P5_towards_uti_atg.pdf) · [Code guide](../../code/P5_ATG/README.md) · [Python check](../../code/P5_ATG/check.py)
 
-P5 将前几篇分散的问题放在同一操作框架里：记录能否在问题公开前写好？不同未来任务要求保留的响应是否相同？预测、来源审计、复位和网络表示的代价是否能由同一个数字决定？它给出的答案是：必须先登记物理边界和未来操作，再讨论每个任务的价值和实现价格。
+> **This paper shows why a record that answers today’s question perfectly can still be too small for tomorrow’s question. | 本文说明，即使一份记录能完整回答今天的问题，也未必足以回答明天的问题。**
 
-## 主要结构
+## What must cross a time boundary? | 哪些内容必须留到下一时刻？
 
-论文从二能级源与探针的物理相互作用出发，把记录表示为有限过程树、保护参考、控制和终端响应。共同写入要求一个写入器在问题公布前完成工作，再由不同解码器回答不同问题：
+A detector can report a best guess and discard its confidence. If the next reader only needs that guess, the compression looks harmless. What if a second observation arrives and the reader now has to revise the forecast?
+
+A record has to exist before that reader chooses a question. Separate experiments can each give an excellent answer while requiring incompatible ways of recording the source. The physical constraint is that the laboratory gets one chance to write.
+
+P5 compares what the same record can support under alternative future uses. It varies the scoring rule for a fixed classical readout and then varies what a later observer can learn from a continuation of the same experiment. These comparisons connect P0’s sampling problem to the measurement constraints in P3 and P4.
+
+## Three archives tie at guessing and differ at forecasting | 三种档案的猜对率相同，预测精度却不同
+
+For a three-letter source, a word can favor either route or leave them tied. An archivist can retain all three possibilities, resolve a tie by tossing a fair coin, or always send a tie to the same side. Table 2 (p. 12) reports the consequences under equal route priors. The Brier gain measures the reduction in mean squared error against a blind probability forecast.
+
+| How the archive treats ties | Correct guess | Brier gain | Mutual information (bit) |
+|---|---:|---:|---:|
+| Keeps a distinct tie label | 11/18 | 1/54 | 0.054469 |
+| Splits ties equally | 11/18 | 1/81 | 0.035921 |
+| Assigns all ties to one side | 11/18 | 1/72 | 0.040656 |
+
+**All three readers guess correctly 11 times in 18 on average. The full record gives the most accurate probability forecasts. | 三种读法平均每 18 次都猜对 11 次。保留平局标记的完整记录给出的概率预测最准。**
+
+## A fixed readout connects three measures of loss | 固定读出后，一条曲线联系三种损失
+
+Theorem B (pp. 6–7) starts with a binary source $S$, a fixed finite classical readout $X$ and an archive $T$ made using $X$ alone. Vary the prior probability of the positive label as $(1-u)/2$. At each value, let $d(u)$ be the drop in optimal guessing success after compression. The peak gives the smallest worst-case reconstruction error over the two source labels, measured in total variation. At the fair prior, the Brier loss increase $B$ and mutual information loss $J$ in bits follow from two different areas:
 
 $$
-K_j=D_j\circ W\qquad\text{对所有 }j.
+B=\frac12\int_{-1}^{1}d(u)\,du,\qquad
+J=\frac{1}{\ln 2}\int_{-1}^{1}\frac{d(u)}{1-u^2}\,du.
 $$
 
-这与每个问题都可以重新选择一个不同的写入器有本质区别。
+**The peak measures reconstruction error. The ordinary and weighted areas measure different losses in prediction. | 峰值衡量重建误差，普通面积与加权面积分别衡量不同的预测损失。**
 
-## 关键结果
+The weighted area also sets the additional minimum mean work $k_B T_{\mathrm{bath}}\ln 2\,J$ for resetting the same degenerate source register when the controller sees the archive instead of the original readout, under reversible isothermal control. Erasing the archive itself is a separate operation. P3 changes the measurement at each prior, which removes the fixed-readout premise of this calculation.
 
-### 记录替换与共同写入
+## A prefix with no present evidence can still be indispensable | 眼下毫无证据的前缀仍可能不可删除
 
-在固定接线、允许操作对前置连接封闭时，响应等价可以被后续操作保持。若每个替换槽在所有相关上下文中都有统一误差界，多个替换的总误差可由各槽误差之和控制。两个公平噪声端口即使边缘相同，也可能因使用同一噪声或独立噪声而在联合 XOR 检验中不同。
+Theorem C asks for one encoder that can answer any one later request. With private randomness and no shared resource, the minimum number of classical messages is the smallest nonnegative rank among joint tables having the required answer distributions as marginals. For two input bits, answering one chosen bit exactly takes two messages if the index is known in advance and four if it arrives after storage.
 
-### 一个固定二元实验的重建曲线
+Theorem D considers a hidden even or odd permutation of a probability vector. The same permutation governs all draws. With three letters, the two routes give identical laws for the first two draws, but their total variation distance reaches 2/9 on the third. With four letters the first difference appears on draw six and reaches 5/324. A prefix must survive whenever the same later observations would turn two prefixes into different forecasts (pp. 10–11, G.3).
 
-对固定经典读出 `X` 和压缩记录 `T`，令 `d(u)` 表示不同先验下的最优猜测损失曲线。论文证明，在同一二元源和同一固定读出条件下，曲线峰值决定最坏重建误差，面积决定 Brier 风险损失，加权面积决定互信息损失；在指定可逆等温复位模型中，互信息损失还决定目标寄存器的理想复位功差。
+> **Key insight: Before deleting a prefix, ask whether the same continuation would give different answers after two possible prefixes. | 核心洞见：删除前缀之前，要问同一段后续观测接在两个不同前缀之后，答案会不会不同。**
 
-这是一条真正的跨任务关系，但它依赖固定实验、固定读出、同一源和指定热力学协议。更换测量或资源接口后，不能直接继续使用同一条曲线。
+## What to check | 如何复核
 
-### 未来后缀与记忆
-
-一段前缀当前可能不提供任何路线证据，却会在未来后缀到达后决定最优预测。论文用置换概率实验说明：为了精确保留所有可能后缀下的后验，跨时间边界需要的记忆维数可以迅速增长；在完整序列到达后，少量后验类别又可能足以完成所有二元路线决策。
-
-### 量子与 ATG
-
-P5 把固定量子读出、返回保真度和预测/审计方向放在同一几何约束下，也把非负秩、联合生成、有限精度和张量表示放入实现层。ATG 的位置是“指定网络和允许映射下的表示价格”，不是未经模型说明的总功或总能耗。
-
-## 通俗解释
-
-P5 最重要的变化是把“记录含有多少信息”改成“一个记录在不同未来问题下，究竟能支持哪些响应”。一个当前完全中性的前缀可能对未来非常重要；一台读出器可能分别适合多个任务，却无法在同一次写入中实现全部独立最优值；一个压缩方案可能保留猜测成功率，却改变后验置信度和复位价值。
-
-## 与 P6 的关系
-
-P5 给出操作框架和多个定理构件。P6 进一步把这些构件系统组织成 UTI、RRT 和 ATG，并增加响应标签、联合参考、有限历史、网络通信、算术表示和有限精度等层次。P5/P6 共同构成本项目的理论综合部分。
-
-## 适用范围与限制
-
-P5 以有限概率系统、有限维量子力学和明确的控制集合为输入。张量秩、非负秩、正半定秩和普通秩不能混用；固定误差、精确模拟、渐近极限和物理实现也必须分开。论文没有完成任意量子过程、任意长记忆、任意热机或语义信息的普适分类，也没有新实验数据。
-
-## 代码与数据状态
-
-原文说明数值例子采用结果枚举、矩阵计算和线性规划，属于理论预测。当前工作区未取得 P5 原始复现包；本仓库在后续统一复核目录提供了相关有限检查和反例说明。[P5 代码状态](../../code/P5_ATG/README.md) 说明详细范围。
+The independent script checks the success and Brier columns of Table 2 and enumerates both small permutation examples. Sections 6.2–6.3 distinguish exact representation from approximation at finite precision. Arithmetic Tensor Geometry (ATG) prices a representation under specified rules. P6 applies that distinction to records shared across sites.

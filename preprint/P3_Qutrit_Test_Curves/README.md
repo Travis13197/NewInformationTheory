@@ -1,47 +1,47 @@
-# P3｜What Survives in a Physical Record?
+# P3 · What Survives in a Physical Record? | 物理记录中究竟保留了什么？
 
-**原题**：*What Survives in a Physical Record? An Exact Qutrit Test Curve Does Not Fix Single-Carrier Predictive Power*  
-**中文定位**：完整二元测试曲线、qutrit 状态、单载体预测与最优测量兼容性  
-**原始文件**：[P3 PDF](P3_qutrit_test_curves.pdf)
+*An Exact Qutrit Test Curve Does Not Fix Single-Carrier Predictive Power* | *精确的三能级量子判别曲线无法唯一确定单载体预测能力*
 
-## 背景与问题
+Chuanyang Liu · [PDF · 17 pages](P3_qutrit_test_curves.pdf) · [Code guide](../../code/P3_Qutrit/README.md) · [Python check](../../code/P3_Qutrit/check.py)
 
-如果实验只保存了不同先验下的最优判别成绩，后来是否能够从这条完整曲线恢复一个新量子载体的最佳预测能力？这个问题区分了“每个先验都可以另选测量”和“一台固定测量必须为一个新载体给出概率预测”。P3 的核心结论是：两者并不等价。
+> **This paper exhibits three-level quantum preparations with identical optimal guessing curves but different best probability forecasts from one fresh carrier. | 本文构造了最优猜测曲线完全相同的三能级量子制备。用一个新载体预测标签概率时，它们能达到的最佳精度却不同。**
 
-## 主要模型与结果
+## What can a score sheet tell us? | 一张成绩单能告诉我们什么？
 
-设两个制备态为 `a` 和 `b`，先验为 `t`。二元测试曲线由加权差的迹范数决定：
+A referee records whether a reader guessed a hidden label correctly. The laboratory can change how often each label occurs and tune its measurement for every setting. If the archive stores the best success rate at every setting, can a new reader recover how confidently a single measurement can predict the label?
+
+The distinction matters for probability forecasts. Reporting 51% and reporting 99% both predict the same winning label. A correct-or-incorrect score treats them alike. Squared loss also scores the confidence attached to the choice.
+
+P3 fixes the entire guessing curve and asks which quantum preparations are compatible with it. Within that set it optimizes a second task: measure one fresh carrier, report a probability for an equally likely binary label and minimize the mean squared error.
+
+## One exact curve admits a range of forecast gains | 同一条精确曲线对应一段预测增益区间
+
+Let $a$ and $b$ be the two density matrices and $t$ the prior probability of the first label. The optimal guessing bias $u(t)=\lVert ta-(1-t)b\rVert_1$ equals twice the best success probability minus one. The norm sums the singular values. Each point permits a different measurement. A probability forecast uses one physical measurement, described by a positive operator-valued measure (POVM), and a report for each outcome.
+
+When the joint support has dimension at most two, the full curve determines the best gain. Theorem 4 (pp. 5–6) gives a different answer for three levels, or a *qutrit*. With $s=2t-1$, the specific curve and the compatible gains satisfy
 
 $$
-u(t)=\|ta-(1-t)b\|_1.
+U_\star(s)=\frac{|s|+\sqrt{s^2+3}}{3},\qquad G(\xi)=\frac18+\frac{\xi}{5},\qquad 0\leq\xi\leq\frac1{24}.
 $$
 
-论文还研究群组奇偶实验，只保存每组判断的带符号正确性成绩。若第 `i` 组使用 `k_i` 个载体、评分可见度为 `eta_i`，则理想条件下的分组信号为 `eta_i u(t_i)^{k_i}`。阶数提高时，弱信号会更快衰减。
+Here $\xi$ changes how the preparation distributes coherence among the three levels. The gain $G$ measures the reduction in single-event Brier risk relative to a blind forecast. The midpoint 31/240 minimizes the largest absolute error for this curve (Fig. 3 and Appendix C).
 
-论文给出一个精确 qutrit 构造：一族三维量子状态对具有相同完整最优测试曲线，却具有不同的单载体 Brier 预测增益。对指定曲线族，增益范围为
+**The best gain ranges from 1/8 to 2/15. Any estimate based on this curve alone has a worst-case absolute error of at least 1/240. | 最优增益从 1/8 到 2/15。仅凭这条曲线估计增益，最坏情况下的绝对误差至少为 1/240。**
 
-$$
-G\in[1/8,\,2/15],
-$$
+**More repetitions can sharpen the same score without resolving this ambiguity. | 重复测量能提高同一得分的估计精度，却无法消除这里的歧义。**
 
-因此，只知道这条曲线时，以区间中点估计的最坏绝对误差为 `1/240`。四载体循环读出可以识别预测增益，六载体有序循环读出可以区分复共轭分支；这些是额外的测量能力，不能从单载体最优曲线免费取得。
+## Ordered blocks reveal what the scores omit | 有序联合读出能识别成绩单遗漏的差异
 
-## 通俗解释
+The paper also studies archives of parity guesses. For a group of $k$ independent labels at prior $t$ and score visibility $\eta$, the expected signed score is $\eta u(t)^k$. Longer groups suppress weak signals. Theorems 1–3 analyze when the scores suffice to estimate equal-prior Holevo information and why a fixed finite menu of priors can leave an error floor.
 
-可以把最优测试曲线理解成一张“每次考试都允许挑选最合适工具”的成绩单。成绩单告诉你每种题型的最好成绩，却没有告诉你同一件工具在所有题型上能同时做到什么，也没有告诉你这台工具得到的后验置信度分布。P3 表明，操作的兼容性和测量本身必须进入信息对象。
+For the qutrit family, fresh ordered blocks supply a different observation. A four-carrier cyclic measurement identifies the gain; distinguishing the two interior conjugate branches requires six slots in the paper’s model. Preparation labels are public. Each block shares one unknown random unitary, redrawn independently for the next block. The number of slots counts carriers in each block. Precision also depends on how many times the measurement is repeated.
 
-## 与系列后续论文的关系
+> **Key insight: An archive of optimal decisions can omit the confidence available to a single measurement. | 核心洞见：即使档案收齐了最优判决，也会漏掉一次测量能给出的置信程度。**
 
-P3 对 P5/P6 的意义是：统一响应对象不能只保留一个最优包络或单个标量。必须登记测量权限、是否允许重新选择仪器、载体是否需要返回、参考系是否公开，以及一台物理仪器能够共同实现哪些响应。它也为 P4 的时间戳和返回通道问题提供了基础。
+## Reading note on the estimator | 估计式的核读提示
 
-## 已知修订与边界
+**Use the signed sample mean in the linear estimator. | 线性估计式应使用带符号的样本均值。** For the four-slot setting on pp. 6 and 15, the proposed correction is $\widehat G=41/360+9\bar Y_2/(20\eta)$ for known positive visibility and zero offset. Taking the absolute value of the sample mean introduces folding bias. A common shift in two binary response means cancels in their difference, but the variance still depends on the shifted means and any covariance. The variance describes the proposed estimator. On p. 10, a conditional calculation needs the actual signal allocated to each group before averaging over assignments. These are reading notes; the PDF is unchanged.
 
-- 原文第 6 页和第 15 页的四载体估计式需要使用带符号样本均值。若对均值直接取绝对值，会产生折叠偏差，不能继续称该式无偏。
-- 两个循环设置可以消除共同加性偏置的均值影响，但不能自动消除方差和相关误差；若两组读数相关，差分方差必须包括协方差项。
-- 文中所给方差是所提出估计量的表现，不应在缺少额外证明时称为任意读出或任意估计器的普遍方差下界。
-- qutrit 增益区间适用于论文给出的精确状态族，不是所有量子通道或所有状态对的普适结论。
-- 图、数值和实验方案均为理论预测、模型计算或拟议测试，没有新采集的实验数据。
+## What to check | 如何复核
 
-## 代码与数据状态
-
-原文提到配套源包、图件数值、绘图程序和验证脚本，当前工作区没有取得该源码包。本仓库的统一复核脚本可以复算部分 qutrit 端点和有限模型，不能替代完整原始包。[P3 代码状态](../../code/P3_Qutrit/README.md) 说明这一点。
+The independent script compares the endpoints at 1,001 priors and computes both gains from the matrices. Appendix C gives the analytic argument for the full curve. P4 asks how late timing information changes the interpretation of a measurement already made.

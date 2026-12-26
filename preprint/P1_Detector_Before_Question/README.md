@@ -1,40 +1,48 @@
-# P1｜What Should a Detector Record Before the Question Is Known?
+# P1 · What Should a Detector Record Before the Question Is Known? | 问题揭晓之前，探测器该记录什么？
 
-**原题**：*What Should a Detector Record Before the Question Is Known? What a Reading Reveals Depends on What Else Could Have Produced It*  
-**中文定位**：未知未来问题下的探测器设计、最坏方向预测、组合平衡与校准  
-**原始文件**：[P1 PDF](P1_detector_before_question.pdf)
+*What a Reading Reveals Depends on What Else Could Have Produced It* | *读数能告诉我们什么，取决于还有哪些来源能产生它*
 
-## 背景与问题
+Chuanyang Liu · [PDF · 24 pages](P1_detector_before_question.pdf) · [Code guide](../../code/P1_Detector_Design/README.md) · [Python check](../../code/P1_Detector_Design/check.py)
 
-探测器通常在问题、先验和评分标准尚未公布时就必须完成写入。如果未来读者可能比较任意两个地址、位置或源状态，设计者不能只为一个已知任务优化。P1 问的是：有限消息、随机设置和有噪声读出下，怎样设计记录，才能让最坏方向的预测能力尽可能不被抹掉？
+> **This paper shows why a detector can pass all 21 standard pair tests and still miss its design target when background frequencies change. | 本文解释了为什么探测器通过全部 21 项标准配对测试后，仍会因背景频率变化而达不到设计目标。**
 
-## 模型
+## What should survive a short message? | 一条短消息应该保留什么？
 
-输入是有限地址集合。设计者预先选择随机设置、地址到消息的编码和读出信道。记录封存后，读者才知道输入先验和目标方向，并用后验均值完成平方损失预测。论文把完整输入下的目标方差作为基准，优化所有允许先验和方向中的最小方差保留率。
+A space probe registers a hit, sends a short message and discards the location. Years later, researchers ask whether the hit came from one of two positions they used to count as background. Can the stored message still distinguish them?
 
-在一个重要特例中，每个输出对消息只有两种似然值，因此输出对应一个“高似然组”和一个“低似然组”。复杂的编码问题可以转化为有限的组大小搜索。
+A detector can group many positions under the same message. Knowing how common each position was helps the reader interpret a noisy signal. But when two positions give identical output probabilities at every recorded setting, the signal leaves their relative odds unchanged.
 
-## 主要结果
+The designer commits to a schedule before learning the population frequencies or the prediction target. The challenge can depend on the public design. The challenger must choose it before seeing the random setting for that trial. The reader learns both and sees the setting alongside the noisy output (pp. 2–3, B1).
 
-- 无读出噪声时，最坏方向的最优结构倾向于单点组加一个剩余大组；消息数量增加会改变最坏方向保证，但不等于任何任务都同步变好。
-- 二元读出噪声会改变最优分组：低噪声偏好极端分组，中等噪声可能偏好更均匀的分割，完全独立读出时所有设计的预测保留率都为零。
-- 七地址轮盘在特定先验下对全部地址对达到一个有限设计界；但两两平衡不保证改变背景频率后仍保持相同性能。
-- 如果目标保证对所有背景先验都成立，三阶包含概率可能成为必要约束；只检查地址出现次数和两两共现次数不够。
-- 按组平均的校准可以掩盖某一对地址的完全不可辨识。校准必须在地址、设置和联合响应层面检查。
-- 私有随机性不能自动补回设计中缺失的公共设置。
+## The weakest contrast determines the guarantee | 最难分辨的差异决定性能保证
 
-## 通俗解释
+Write $U$ for the input position and $Z$ for the setting together with the output. A contrast $g(U)$ can score one position as +1, a second as −1 and the rest as zero. For a nonconstant target, the fraction of its variance that the record explains is
 
-可以把探测器想成一张提前印好的地图。未来读者可能问“位置 A 和 B 是否不同”，也可能问另一对位置。只让每个位置出现次数相同，不能保证所有比较都保留下来；某些三地址组合或背景频率变化会暴露盲区。P1 的贡献是把“未知未来任务”转化为一个可以枚举、计算和做最坏情形优化的探测器设计问题。
+$$
+F=\frac{\operatorname{Var}(\mathbb E[g(U)\mid Z])}{\operatorname{Var}(g(U))}.
+$$
 
-## 与系列后续论文的关系
+Zero means the record leaves the best squared-error forecast unchanged; one means it determines the target. P1 chooses a design to maximize the smallest fraction over the allowed populations and targets. If each output has at most two likelihood levels across messages, the optimization reduces to a search over group sizes. That simplification depends on the readout channel (Theorems 1–2).
 
-P1 把 P0 的“记录必须服务未来操作”推进成设计原则：未来操作集合在写入之前未知时，记录必须保留一组联合结构，而不是只保留平均信息量。P2 进一步说明联合记录与报告的配对关系；P5/P6 将这种面向未来任务的思想写成响应标签、共同写入和多任务价值。
+## The same pair scores differently when other positions become more common | 其他位置的频率变化会改变同一对位置的得分
 
-## 适用范围与限制
+The seven-position wheel opens positions 0, 1 and 3 and rotates this pattern through all seven shifts. Every pair falls on opposite sides of the cut four times. With a population floor of 1/14 per position and symmetric bit error 1/3, the wheel ties a schedule that samples uniformly from all 35 triples on each standard pair challenge (p. 7, Fig. 3, B6).
 
-主要结果属于有限经典信道、给定先验下界、平方损失和特定两水平似然结构。七地址轮盘是有限实例，不是所有地址数下的普适最优构造。组合平衡、校准和公共随机性的结论不能直接推广到任意量子探测器、任意损失函数或任意物理存储成本。
+| Test of positions 0 and 1 | Seven rotations | All 35 triples |
+|---|---:|---:|
+| Standard: each other position has mass 6/35 | 100/10989 | 100/10989 |
+| Changed: position 3 has mass 1/14, the other four have 11/56 each | 16/1763 | 560464/61484625 |
 
-## 代码与数据状态
+Positions 0 and 1 each keep probability 1/14. The difference comes from the other positions that can produce the same readout. None of the wheel settings that separate 0 and 1 includes position 3. The full schedule includes it in eight such settings. The setting label has its own storage cost.
 
-原文说明附带 Python 3.12 包，包括 `figure_data.py`、`principles.py`、`joint_checks.py`、`radius.py` 和 `Replication/verify.py`，但当前本地工作区没有取得该源码包或公共仓库地址。本仓库不伪造缺失源码；[P1 代码状态](../../code/P1_Detector_Design/README.md) 记录可复核边界。
+**In this example the optimum over all allowed populations requires equal weight on all 35 triples. | 在这个七位置例子中，要对所有允许的输入分布达到最优保证，必须等概率使用全部 35 个三元组。**
+
+> **Key insight: Count which third position accompanies each separated pair. Pair counts alone miss that dependence. | 核心洞见：要看一对位置被分开时还有哪个位置在场。只统计两两分离次数会漏掉这种依赖。**
+
+## A group average can conceal a blind pair | 分组平均值会掩盖一对无法区分的位置
+
+A second failure can arise even with a balanced schedule. Errors averaged within a group can look correct while two addresses give the same response. Check each address at each setting before relying on a group average (B12–B13). This advice concerns squared-error prediction with the logged setting available to the reader.
+
+## What to check | 如何复核
+
+The independent script checks the table with exact fractions and tests all 21 standard pairs. The paper describes a separate Python replication package on p. 12. The proposed detector application is a design example. P2 asks what happens when a later auditor sees only a compressed tag.
