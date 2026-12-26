@@ -1,0 +1,30 @@
+# Related theories and theorem map
+
+This is a curated orientation list, not an exhaustive novelty search. Verify final bibliographic details and the exact claim supported before journal submission.
+
+| Theory/result | Core role | Relation to this project | Boundary to preserve |
+|---|---|---|---|
+| Shannon, C. E. (1948), “A Mathematical Theory of Communication,” *Bell System Technical Journal* 27 | Source coding and channel capacity | Conditional iid/coding reduction for declared classical interfaces | Capacity requires controllable input and a channel/error model; source entropy is not a universal physical record value |
+| Blackwell, D. (1953), “Equivalent Comparisons of Experiments,” *Annals of Mathematical Statistics* 24; DOI: [10.1214/aoms/1177729032](https://doi.org/10.1214/aoms/1177729032) | Classical statistical experiment comparison | Supports task-relative ordering and garbling under decision rules | Classical experiments and a declared decision class; does not by itself capture quantum return or ATG resources |
+| Reid, M. D. & Williamson, R. C. (2011), “Information, Divergence and Risk for Binary Experiments,” *JMLR* 12 | Proper scoring, binary risk and divergence | Background for Brier/log projections and risk curves | Project-specific joint audit and network-price claims need their own derivations |
+| Busch, P. (2003), “Quantum States and Generalized Observables: A Simple Proof of Gleason’s Theorem,” *Physical Review Letters* 91, 120403; DOI: [10.1103/PhysRevLett.91.120403](https://doi.org/10.1103/PhysRevLett.91.120403) | Probability measures on quantum effects | Neighboring foundation for conditional Born-rule discussion | The project’s pointer-refinement assumptions remain stated inputs |
+| Chiribella, G., D’Ariano, G. M. & Perinotti, P. (2011), “Informational derivation of quantum theory,” *Physical Review A* 84, 012311; DOI: [10.1103/PhysRevA.84.012311](https://doi.org/10.1103/PhysRevA.84.012311) | Operational quantum reconstruction | Alternative route for foundations comparison | Starts in an operational probability framework; does not derive everything from no structure |
+| Pusz, W. & Woronowicz, S. L. (1978), “Passive states and KMS states for general quantum systems,” *Communications in Mathematical Physics* 58, 273–290; DOI: [10.1007/BF01614224](https://doi.org/10.1007/BF01614224) | Complete passivity and equilibrium states | Standard background for Gibbs-reference reduction | It does not make ATG representation price equal to physical work |
+| Reeb, D. & Wolf, M. M. (2014), “An improved Landauer principle with finite-size corrections,” *New Journal of Physics* 16, 103011; DOI: [10.1088/1367-2630/16/10/103011](https://doi.org/10.1088/1367-2630/16/10/103011) | Finite-bath Landauer bounds | Boundary reference for finite thermodynamic protocols | Bath size, initial correlations and endpoint accounting matter |
+| del Rio, L. et al. (2011), “The thermodynamic meaning of negative entropy,” *Nature* 474, 61–63; DOI: [10.1038/nature10123](https://doi.org/10.1038/nature10123) | Side information and conditional entropy | Background for conditional erasure-value interpretation | Must specify which register and correlations are retained |
+| Renou, M.-O. et al. (2019), “Limits on Correlations in Networks for Quantum and No-Signaling Resources,” *Physical Review Letters* 123, 070403; DOI: [10.1103/PhysRevLett.123.070403](https://doi.org/10.1103/PhysRevLett.123.070403) | Network correlation inequalities | Neighboring tool for specified triangle-network bounds | General quantum networks need not obey classical Finner bounds |
+| Vrana, P. (2018), “The asymptotic spectrum of LOCC transformations,” [arXiv:1807.05130](https://arxiv.org/abs/1807.05130) | Spectra depend on conversion preorder | Context for the ATG/asymptotic-spectrum layer | LOCC spectrum is not automatically the project’s no-communication network spectrum |
+| Hong, J. et al. (2016), “Experimental test of Landauer’s principle in single-bit operations on nanomagnetic memory bits,” *Science Advances* 2, e1501492; DOI: [10.1126/sciadv.1501492](https://doi.org/10.1126/sciadv.1501492) | Public work/erasure measurement | External scale reference cited in prior project analysis | Separate apparatus; not a UTI end-to-end experiment |
+| Jun, Y., Gavrilov, M. & Bechhoefer, J. (2014), “High-precision test of Landauer’s principle in a feedback trap,” *Physical Review Letters* 113, 190601; DOI: [10.1103/PhysRevLett.113.190601](https://doi.org/10.1103/PhysRevLett.113.190601) | Public slow-cycle work estimate | External thermodynamic scale check | Published extrapolation does not verify cross-theory UTI bridges |
+
+## Unified-theory history and prior public versions
+
+- Burgin, M. (2009), *Theory of Information: Fundamentality, Diversity and Unification*, World Scientific, DOI: [10.1142/7048](https://doi.org/10.1142/7048).
+- Hofkirchner, W. (2013), *Emergent Information: A Unified Theory of Information Framework*, World Scientific, DOI: [10.1142/7805](https://doi.org/10.1142/7805).
+- Capurro, R., Fleissner, P. & Hofkirchner, W. (1997), “Is a unified theory of information feasible? A trialogue,” *World Futures*, DOI: [10.1080/02604027.1997.9972632](https://doi.org/10.1080/02604027.1997.9972632).
+- Powers, K. H. (1956), *A unified theory of information*, MIT Sc.D. thesis, [MIT catalogue record](https://hdl.handle.net/1721.1/12135).
+- Liu, *Towards a Unified Theory of Information: An Operational Framework Based on Arithmetic Tensor Geometry*, [alphaXiv record](https://www.alphaxiv.org/abs/2612.physical-records-reconstruction-arithmetic-tensor-geometry).
+- Liu, *Building a Unified Theory of Information Through Arithmetic Tensor Geometry*, [alphaXiv record](https://www.alphaxiv.org/abs/2612.physical-information-future-experiments).
+- Feng, *Arithmetic Tensor Geometry and the Cost of Sharing Information*, [arXiv:2612.21913](https://arxiv.org/abs/2612.21913).
+
+These entries establish relevant prior and neighboring work. They do not complete a theorem-by-theorem novelty audit or certify any priority claim.

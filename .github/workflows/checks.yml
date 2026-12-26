@@ -1,0 +1,35 @@
+name: finite-checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  finite-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run paper-level finite checks
+        run: |
+          python code/P0_Records_and_Reset/check.py
+          python code/P1_Detector_Design/check.py
+          python code/P2_Record_Audit/check.py
+          python code/P3_Qutrit/check.py
+          python code/P4_Timestamp/check.py
+          python code/P5_ATG/check.py
+          python code/P6_UTI_ATG/check.py
+      - name: Run UTI finite checks
+        working-directory: code/P7_Unified_Framework
+        run: |
+          python verify_P7.py
+          python verify_P7_v2.py
+          python audit_extensions.py
+          python audit_frontier.py
+          python audit_trp.py
+          python validate_v23.py
+          python validate_v24.py
