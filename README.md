@@ -1,141 +1,141 @@
 # Building the New Information Theory Based on Arithmetic Tensor Geometry | 基于算术张量几何构建新信息理论
 
-**Which distinctions survive a physical interaction, and what can a later reader do with them? | 一次物理相互作用结束后，哪些差异保留了下来？后来的读者能用它们做什么？**
+**After two systems interact and separate, what can one still tell us about the other? | 两个系统相互作用后分开，从一个系统还能读出另一个系统的哪些信息？**
 
-A photograph suggests that a star brightened last night. Copy the plate ten times and a scratch at the star’s position appears in every copy. A second telescope observing the same sky can help test the claim. What makes its image more useful than one more copy?
+A bright spot on a photographic plate could be a star or a scratch. Ten perfect copies all show the same spot. A second telescope trained on the same patch of sky that night gives us a way to tell the two explanations apart.
 
-These seven preprints by Chuanyang Liu follow that question from a single detector to networks of readers. They ask what the apparatus recorded before the question was known, which comparisons a later experiment can make, and how much it costs to preserve those comparisons.
+These seven preprints by Chuanyang Liu ask what a physical record preserves when the question comes **after** the measurement. The answer depends on what a later reader can compare with the record. That choice also affects how much memory the reader needs and how much work a controller can save.
 
-> **The central proposal: Describe a physical record by the distinctions that later experiments can still detect. Then ask what each distinction is worth for a particular task. | 核心主张：先用后续实验仍能辨认的差异来描述物理记录，再考察每种差异对具体任务的价值。**
+> **Central idea: Describe a record by the differences a later experiment can detect. What those differences are worth depends on the task. | 核心思路：用后续实验仍能辨认的差异来描述记录。明确要完成的任务，才能衡量这些差异的价值。**
 
-[Seven preprints](preprint/README.md) · [Code and dependencies](code/README.md) · [Downloads](packages/README.md) · [Verification report](docs/verification-report.md) · [Citation](CITATION.cff)
+[Paper index](preprint/README.md) · [Code](code/README.md) · [Downloads](packages/README.md) · [Verification report](docs/verification-report.md) · [Citation](CITATION.cff)
 
-## Choose a starting point | 从哪里读起
+## Where to start | 从哪里读起
 
-Start with **P0** for the physical question, **P3–P4** for quantum measurement, or **P6** for the mathematical synthesis. Each guide pairs its central findings with Chinese translations and points to the relevant pages in the original PDF.
+For a first example, start with **P0**. To see why quantum measurements complicate the picture, read **P3** and **P4** together. **P5** connects the different ways of scoring a record. **P6** gives the mathematical framework and asks what it costs to share a record between sites.
 
 | Paper | Question | Read | Recalculate |
 |---|---|---|---|
-| [P0](preprint/P0_Physical_Nature/) | Can a sampler predict the event it imitates? | [Guide](preprint/P0_Physical_Nature/README.md) · [PDF](preprint/P0_Physical_Nature/P0_physical_nature_of_information.pdf) | [One-bit lottery](code/P0_Records_and_Reset/README.md) |
-| [P1](preprint/P1_Detector_Before_Question/) | What should a detector save before the question arrives? | [Guide](preprint/P1_Detector_Before_Question/README.md) · [PDF](preprint/P1_Detector_Before_Question/P1_detector_before_question.pdf) | [Seven positions](code/P1_Detector_Design/README.md) |
-| [P2](preprint/P2_Record_Origin_and_Prediction/) | Can a record retain evidence of origin and lose a prediction? | [Guide](preprint/P2_Record_Origin_and_Prediction/README.md) · [PDF](preprint/P2_Record_Origin_and_Prediction/P2_record_origin_and_prediction.pdf) | [Audit and power](code/P2_Record_Audit/README.md) |
-| [P3](preprint/P3_Qutrit_Test_Curves/) | Can an entire guessing curve leave confidence unknown? | [Guide](preprint/P3_Qutrit_Test_Curves/README.md) · [PDF](preprint/P3_Qutrit_Test_Curves/P3_qutrit_test_curves.pdf) | [Qutrit endpoints](code/P3_Qutrit/README.md) |
+| [P0](preprint/P0_Physical_Nature/) | Can a sampler get the probabilities right and still lose predictive accuracy? | [Guide](preprint/P0_Physical_Nature/README.md) · [PDF](preprint/P0_Physical_Nature/P0_physical_nature_of_information.pdf) | [One stored bit](code/P0_Records_and_Reset/README.md) |
+| [P1](preprint/P1_Detector_Before_Question/) | What should a detector save before it knows the question? | [Guide](preprint/P1_Detector_Before_Question/README.md) · [PDF](preprint/P1_Detector_Before_Question/P1_detector_before_question.pdf) | [Seven positions](code/P1_Detector_Design/README.md) |
+| [P2](preprint/P2_Record_Origin_and_Prediction/) | Can a record reveal the source of a report but hide a feature of the input? | [Guide](preprint/P2_Record_Origin_and_Prediction/README.md) · [PDF](preprint/P2_Record_Origin_and_Prediction/P2_record_origin_and_prediction.pdf) | [Audit and prediction](code/P2_Record_Audit/README.md) |
+| [P3](preprint/P3_Qutrit_Test_Curves/) | Do optimal guessing scores tell us how accurate a probability forecast can be? | [Guide](preprint/P3_Qutrit_Test_Curves/README.md) · [PDF](preprint/P3_Qutrit_Test_Curves/P3_qutrit_test_curves.pdf) | [Three-level states](code/P3_Qutrit/README.md) |
 | [P4](preprint/P4_Timestamps_and_Quantum_Records/) | What can a timestamp recover after measurement? | [Guide](preprint/P4_Timestamps_and_Quantum_Records/README.md) · [PDF](preprint/P4_Timestamps_and_Quantum_Records/P4_timestamps_and_quantum_records.pdf) | [Clock resolution](code/P4_Timestamp/README.md) |
-| [P5](preprint/P5_Arithmetic_Tensor_Geometry/) | When is an uninformative prefix worth keeping? | [Guide](preprint/P5_Arithmetic_Tensor_Geometry/README.md) · [PDF](preprint/P5_Arithmetic_Tensor_Geometry/P5_towards_uti_atg.pdf) | [Ties and memory](code/P5_ATG/README.md) |
-| [P6](preprint/P6_UTI_Through_ATG/) | What does a joint audit cost in storage and work? | [Guide](preprint/P6_UTI_Through_ATG/README.md) · [PDF](preprint/P6_UTI_Through_ATG/P6_building_uti_atg.pdf) | [Four readings](code/P6_UTI_ATG/README.md) |
+| [P5](preprint/P5_Arithmetic_Tensor_Geometry/) | Why keep early observations that tell us nothing yet? | [Guide](preprint/P5_Arithmetic_Tensor_Geometry/README.md) · [PDF](preprint/P5_Arithmetic_Tensor_Geometry/P5_towards_uti_atg.pdf) | [Ties and memory](code/P5_ATG/README.md) |
+| [P6](preprint/P6_UTI_Through_ATG/) | When does a larger archive save less work? | [Guide](preprint/P6_UTI_Through_ATG/README.md) · [PDF](preprint/P6_UTI_Through_ATG/P6_building_uti_atg.pdf) | [Four readings](code/P6_UTI_ATG/README.md) |
 
-## One example connects the series | 一个贯穿全系列的例子
+## Two lamps, one bit and a test that catches every error | 两盏灯、一个比特，以及一次能查出全部错误的检验
 
-Imagine two lamps, A and B. Each flashes on half the trials. An instrument records a bit Y: one if the lamps disagree, zero if they agree. Suppose the lamps are independent and fair. An auditor checking Y against either lamp alone sees a fair bit independent of that lamp. A replacement that flips every Y passes both checks. Once the auditor compares both lamps with the record on the **same trial**, the replacement fails every time.
+Two lamps flash independently, each with probability one half. On each trial a detector writes **1** if exactly one lamp flashes and **0** otherwise. Someone flips every bit in the archive. Can an auditor tell?
 
-**A new reference can expose an error that every previous check missed. | 新增一项联合参考，就能揭露此前每项检验都漏掉的错误。**
+Compare the archive with lamp A alone. Whether A flashed or stayed dark, half the recorded bits are 1 in the model. Flipping all the bits leaves those probabilities unchanged. The same holds for lamp B. Now compare each bit with **both lamps on the same trial**. Every altered bit gives the wrong answer.
 
-This example from P6 explains why the timing of a question matters. A detector designer has to anticipate which comparisons will be requested. An archivist has to decide which readings can safely be merged. A reader who wants a forecast needs to know how well the surviving differences predict the target. Those choices lead to different quantities even when the original apparatus stays fixed.
+**Both separate checks can pass even when every bit is wrong. | 即使每个比特都记反了，两项单独检验仍可全部通过。**
 
-## Seven findings that change what to save | 七项会改变记录策略的发现
+In this example from P6, the lamps serve as *references*: observations against which a reader can check the record. The auditor who sees both references can ask a question that neither reference answers alone. The detector designer has to decide whether to preserve the answer before anyone asks.
 
-### P0 · Matching frequencies leaves a prediction gap | 频率完全吻合，预测仍有差距
+## Seven findings that change what to record | 七项影响记录方式的发现
 
-In the two-bit example, a public coin chooses one bit to store. A sampler reproduces all eight conditional event probabilities. A forecaster using the same record has mean squared error 7/32, compared with 6/32 for a reader who sees both inputs. A fresh sample can have exactly the right distribution without tracking the event that actually occurred.
+### P0 · Matching the odds still leaves a prediction gap | 采样概率完全吻合，预测精度仍有差距
 
-**Keep the trial pairing when the task is to predict the actual event. | 如果目标是预测本次真实事件，就要保留同一次试验中的配对关系。**
+A coin toss selects which of two bits to store. From that record a sampler can reproduce the required event probability for all eight combinations of input and question. Yet a forecast of the actual event has mean squared error 7/32, compared with 6/32 when both bits are available. The difference is the price of missing the requested bit on half the trials.
 
-### P1 · A detector can pass all standard pair tests and still miss its target | 通过全部标准配对测试的探测器仍可能失准
+**To test a forecast, compare it with the event on that trial. | 要检验一次预测，就得拿它与同一次试验中实际发生的结果比较。**
 
-Seven rotating settings achieve the design value on all 21 standard position pairs. Change only the frequencies of other positions and a gap appears. Under the specified noise and prior constraints, the optimal schedule requires all 35 triples.
+### P1 · A change in background frequencies exposes a detector’s blind spot | 背景频率的变化暴露了探测器的弱点
 
-**How well a reading separates two positions depends on which other positions can produce it. | 同一个读数对两个目标位置的区分能力，取决于还有哪些位置能产生它。**
+Two schedules for a seven-position detector tie on all 21 standard pair tests. Change only how often other positions are hit, and one schedule falls below the target. Under P1’s noise and frequency constraints, the optimal schedule gives equal weight to all 35 groups of three positions.
 
-### P2 · Evidence of origin and prediction can come apart | 来源证据与预测能力可以分离
+**How well a reading separates two positions depends on which other positions can produce it. | 一条读数对两个位置的区分能力，取决于还有哪些位置能产生它。**
 
-Two compressed records each retain 14/15 of the full ability to distinguish measurement from simulation. For one chosen contrast between inputs, one record keeps 196/225 of the original explained variance. The other keeps zero.
+### P2 · A record can retain evidence of origin and lose a prediction | 记录能保留来源证据，却丢失预测所需的差异
 
-**A strong aggregate audit score can hide a complete blind spot. | 总体审计得分很高，某个方向的预测力仍可能完全丧失。**
+Two compression rules preserve 14/15 of the advantage over guessing whether a report came from a measurement or a simulation. Now ask a specific question about the input. One rule retains 196/225 of the variance the original record explained. The other retains none.
 
-### P3 · An exact guessing curve can omit confidence | 精确的猜测曲线仍可能遗漏置信程度
+**An audit of how a report was made can miss the loss of a specific prediction. | 即使档案仍能帮助判断报告的来源，也可能完全失去对某个问题的预测能力。**
 
-For a particular family of three-level quantum systems, the best guessing probability agrees at every prior. Yet the best reduction in squared forecast error on one fresh carrier ranges from 1/8 to 2/15. The curve allows a different optimal measurement at each prior.
+### P3 · A complete guessing curve can leave forecast accuracy undetermined | 完整的猜测曲线仍不足以确定概率预测的精度
 
-**An archive of best scores need not tell us what one measurement can predict. | 最优成绩的完整档案未必能告诉我们一次测量能预测到什么程度。**
+Consider two possible labels for a three-level quantum system. At each frequency of the labels, the experimenter can choose a new measurement to maximise guessing accuracy. P3 constructs pairs of states whose best scores agree at every frequency. With equally likely labels, the best reduction in squared forecast error on a single system still ranges from 1/8 to 2/15.
 
-### P4 · A late clock can change the interpretation of a reading | 晚到的时间标签能改变读数的含义
+**Knowing how often a guess is right can leave out how confident the reader can be. | 知道猜对的频率，仍未必知道读者能有多大把握。**
 
-On a lossless half turn, a detector with two saved outcomes has a blind angle even with exact late timing. With three saved outcomes, increasing the number of equal time intervals from two to four raises the worst-case gain from 25% to about 42.7% of the exact advance-time benchmark.
+### P4 · A timestamp can change how a reader interprets a measurement | 时间戳能改变读者对测量结果的解释
 
-**Timing can reverse a reading’s interpretation. It cannot recreate a contrast absent from that reading. | 时间信息能反转读数的解释，却无法重建读数中已经消失的差异。**
+A spin rotates through half a turn without losing strength. A detector with two possible outcomes has a blind angle even if the reader later learns the exact time. With three outcomes, a finer clock helps. Dividing the half turn into four equal intervals instead of two raises the worst-case forecast gain from 25% to 42.7% of the gain available when the exact time is known before measurement.
 
-### P5 · A neutral prefix can matter later | 当前不提供证据的前缀，日后仍有用
+**A timestamp can reverse the interpretation of a reading. It cannot restore a difference the detector failed to record. | 时间戳能把读数的含义反过来，却无法找回探测器没有记录的差异。**
 
-Draw from a probability vector whose hidden permutation stays fixed. In the three-letter example, the first two draws carry no evidence about the permutation’s parity. The third can reveal a difference when read together with them. A memory that stores only the present forecast may discard what a future update requires.
+### P5 · Early observations can matter only in combination with later ones | 早期观测的价值可能要等后续数据到来才显现
 
-**Merge two histories only if every permitted continuation preserves the answers that matter. | 合并两段历史之前，要确认每种允许的后续操作都会保留任务所需的答案。**
+A source secretly rearranges the probabilities of three letters and keeps that arrangement fixed. The first two draws tell us nothing about whether the rearrangement was even or odd. The third draw can reveal a difference, provided we kept the first two. Saving only the current forecast loses the ability to update it.
 
-### P6 · A larger archive can save less work | 更大的档案可能节省更少的功
+**Before merging two histories, ask whether the same next observation would lead to different forecasts. | 合并两段历史之前，先问同一条新观测会不会让它们产生不同的预测。**
 
-Now replace the binary display with four equally probable readings. Each lamp is still fair for every reading. The display no longer reports a definite parity: each reading specifies a probability that the lamps disagree. The joint audit has to distinguish each different probability. A controller resetting the reading has just one pair of lamp outcomes as evidence.
+### P6 · A larger archive can save less work | 档案更大，复位时节省的功却可能更少
 
-| Disagreement probabilities by reading | Extra archive rate (bit/reading) | Ideal reset saving in units of $k_B T\ln 2$ |
+Return to the lamps. This time the detector has four equally likely readings. For each reading, either lamp alone still flashes half the time. What varies is the probability that exactly one lamp flashes. The table compares two detector designs.
+
+| Probability of disagreement for each of the four readings | Extra bits per reading for a joint audit | Ideal work saved per reset, in units of $k_B T\ln 2$ |
 |---|---:|---:|
 | 0, 0, 1, 1 | 1 | 1 |
 | 0.3, 0.4, 0.6, 0.7 | 2 | 0.073879 |
 
-**The extra archive rate doubles from 1 to 2 bits per reading, yet the ideal reset saving falls from 1 to about 0.074 bit equivalents. | 每次读数的新增档案率从 1 比特增至 2 比特，理想复位节省却从 1 降至约 0.074 比特当量。**
+The first design has only two distinct probabilities. Seeing both lamps reveals exactly which of the two classes the reading belongs to. The second design requires four classes, yet one pair of flashes gives only a weak clue about the class. A controller resetting the reading benefits less from that clue. Here $k_B$ is Boltzmann’s constant and $T$ is the bath temperature.
 
-## What the proposed theory unifies | 这套理论尝试统一什么
+**The extra archive rate doubles from 1 to 2 bits per reading. The ideal reset saving falls from 1 to about 0.074 bit equivalents. | 每次读数需额外保存的信息从 1 比特增至 2 比特，理想复位节省的功却从 1 降至约 0.074 比特当量。**
 
-The **Unified Theory of Information (UTI)** programme starts with a physical interaction. **Record-Response Theory (RRT)** describes which distinctions remain testable at a specified point in time. **Arithmetic Tensor Geometry (ATG)** studies the resources required to represent selected responses across a network. The following three questions keep those claims separate.
+## What connects the seven papers? | 七篇论文如何连成一套理论？
 
-### Which records are interchangeable? | 哪些记录可以互换？
+The proposed **Unified Theory of Information (UTI)** separates what survives an interaction from the value of using it. **Record-Response Theory (RRT)** gives a test for replacing a record in finite experiments. **Arithmetic Tensor Geometry (ATG)** asks how much mathematical structure a network needs to represent the responses those experiments require.
 
-Fix the accessible systems, the order of disclosure and the allowed controls. Call this specification $\Gamma$. For a history $h$ and a permitted experiment $c$, let $P_h^c$ be the joint distribution of its visible outcomes, including the references it can inspect. Compare two histories by
+### Which records can be exchanged? | 哪些记录可以互换？
+
+Specify which systems a reader can access, when the reader learns the question and which controls the reader can use. Call these rules $\Gamma$. For a physical history $h$, each allowed experiment $c$ in the set $\mathcal C_\Gamma$ gives a joint distribution $P_h^c$ of visible outcomes. The largest difference a reader can detect between histories $h$ and $h'$ is
 
 $$
 d_\Gamma(h,h')=\sup_{c\in\mathcal C_\Gamma}\operatorname{TV}(P_h^c,P_{h'}^c).
 $$
 
-Total variation (TV) is the largest difference in probability assigned to any event. Zero distance means no allowed experiment separates the histories. The lamp example shows how adding a joint test can change that answer. For a fixed finite menu, P6 groups readings by the conditional distribution of each reference given the reading. A blind replacement must preserve both the reading distribution and these groups to pass every registered test exactly.
+Total variation (TV) is the largest difference in probability that the two distributions assign to the same event. A distance of zero means the histories give identical predictions for every allowed test. In the lamp example, the original and flipped records have distance zero under the separate checks and distance one under the joint check.
 
-### What is a distinction worth? | 一项差异有多大价值？
+### What is the record worth for a given task? | 对一项具体任务，记录值多少？
 
-For prediction, compare the lowest expected loss with and without the record under the same prior. For coding, specify what the decoder must recover. For physical work, name the register and the bath. These choices connect the series to familiar results:
+| Task | What the quantity measures | Conditions |
+|---|---|---|
+| Forecast a binary event | The Brier gain is the reduction in mean squared error. | Compare optimal probability forecasts for the same event. |
+| Score a forecast in bits | Conditional mutual information gives the improvement in expected logarithmic loss. | Compare optimal forecasts with and without the extra observation. |
+| Compress a source | Shannon entropy gives the limiting lossless rate in bits per symbol. | Finite alphabet and independent draws from the same distribution. |
+| Send a message reliably | Channel capacity is $\max_{p(x)} I(X;Y)$. | The sender controls the input to a discrete memoryless channel. |
+| Read a quantum system | The Holevo quantity bounds the mutual information a measurement can reveal about the preparation label. | Specify the ensemble and the permitted measurements. |
+| Reset a register | Adding reference $B$ to $A$ saves $k_B T\ln 2\,I(Y;B\mid A)$ in ideal mean work. | Reset the same degenerate register $Y$ under reversible isothermal control, retaining the references. |
 
-| Question | Quantity and conditions |
-|---|---|
-| How much more accurate is a probability forecast? | For a binary event, Brier gain is the reduction in mean squared error. With logarithmic loss in bits, the gain from an additional observation is conditional mutual information. |
-| How many bits must be sent? | For a finite independent and identically distributed source, lossless coding approaches its Shannon entropy per symbol. A controlled discrete memoryless channel has capacity $\max_{p(x)} I(X;Y)$ under the usual reliability criterion. |
-| What can a quantum measurement reveal? | The Holevo quantity bounds the mutual information available from measuring an ensemble. A single allowed measurement need not reach the bound. |
-| How much work can side information save? | With reversible isothermal control of a degenerate register $Y$, adding retained reference $B$ to $A$ saves $k_B T\ln 2\,I(Y;B\mid A)$ in the ideal mean reset work. Here $T$ is the absolute bath temperature. |
+P5 shows how several of these quantities connect for a fixed classical readout of a binary source. As the prior changes, the peak loss in guessing accuracy gives the reconstruction error. The area under the loss curve gives twice the Brier loss increase, and a weighted area gives the mutual information loss. P3 explains why this argument needs a fixed readout: a different measurement can produce each point on a quantum guessing curve.
 
-P5 gives a precise connection: for a fixed binary experiment, the peak of the loss in guessing accuracy across priors determines reconstruction error. Two differently weighted areas give the losses in Brier gain and mutual information. P3 shows why changing the measurement at every prior matters to that argument.
+### What does it cost to share a record? | 共享一份记录要付出什么代价？
 
-### What does it cost to share the response? | 共享同一种响应需要多少资源？
+On a triangle with unit edge lengths and no shared random seed, P6 considers two tasks. One delivers a common reading to two sites. The other represents the required probability law by local linear maps on tensors. For each additional bit of response labels, the paper gives increments of one length-bit for delivery and half a length-bit for unrestricted linear representation (R8).
 
-For a triangular network, P6 compares sending a message with representing a stochastic map by local linear operations on tensors. On a unit triangle with no shared seed, an additional bit of response labels adds one length-bit to the communication price and half a length-bit to the unrestricted representation price in the stated model (R8).
-
-**Communication counts transmitted bits. ATG counts the dimensions used to represent the response. Neither gives the device’s energy consumption. | 通信成本按传输的比特计，ATG 表示成本取决于表示响应所需的维数。两者都不能直接给出设备能耗。**
-
-> **The papers share a way to specify a record. Different tasks can rank the same records in opposite orders. | 七篇论文共用一套描述记录的方法。任务不同，对同一组记录的排序就可能相反。**
+**Communication counts bits sent over a distance. ATG measures the dimensions needed to represent the response. Neither price is a measurement of energy use. | 通信成本取决于传输的比特数和距离。ATG 表示成本取决于表示响应所需的维数。两者都不能直接给出设备能耗。**
 
 ## Evidence and open questions | 证据与开放问题
 
-The preprints develop a finite operational theory. P2 includes a replay of public image data. No experiment in the series tests the full chain from writing to reset on one device.
+**These results apply to specified finite experiments. Deriving a universal theory from minimal physical assumptions remains an open problem. | 七篇论文在有限操作模型中解释物理记录。如何从最小物理假设推出各类信息理论，仍是开放问题。**
 
-**The scope is a finite operational theory of records. A universal derivation from minimal physical axioms remains open. | 目前的结论适用于有限的记录与操作模型。从最小物理公理推出普适理论仍是开放问题。**
+P2 reanalyses public images. P4 reports simulated counts and proposes an optical test. No experiment in the series follows a single device from writing a record through resetting it. The [P3 guide](preprint/P3_Qutrit_Test_Curves/README.md) explains a proposed correction to a signed estimator. The [P6 guide](preprint/P6_UTI_Through_ATG/README.md) distinguishes an external assumption in Theorem 3B from two gaps in the proof of Theorem 3I.
 
-**Two reading notes affect interpretation. | 两处核读提示会影响结论的解读。** [P3](preprint/P3_Qutrit_Test_Curves/README.md) discusses a signed-mean estimator and bias-dependent variance. [P6](preprint/P6_UTI_Through_ATG/README.md) separates the external assumption behind Theorem 3B from the proof gaps in Theorem 3I. The PDFs remain unchanged. [P7 working notes](docs/working-theory/P7_Complete_Framework/README.md) are later research material, separate from the seven preprints.
+[Later P7 working notes](docs/working-theory/P7_Complete_Framework/README.md) · [Scope and corrections](docs/project-audit.md) · [Research roadmap](docs/unified-theory-roadmap.md) · [Related work](references/related_theorems.md)
 
-[Scope and corrections](docs/project-audit.md) · [Research roadmap](docs/unified-theory-roadmap.md) · [Related work](references/related_theorems.md) · [PDF manifest](docs/source-manifest.csv)
+## Try a calculation | 动手复算
 
-## Run a check | 运行一个复核示例
-
-From the repository root, the following example uses only the Python standard library:
+From the repository root, run this example with Python 3.12. No additional packages are needed.
 
 ```bash
 python code/P0_Records_and_Reset/check.py
 ```
 
-For all seven examples and the five follow-up scripts, see the [code index](code/README.md). The checks reproduce selected calculations. The [download guide](packages/README.md) explains what each ZIP contains and how to verify its checksum.
+Look for `1/4 7/32 3/16`. These are the forecast errors with no stored bit, one stored bit and both input bits. The last value is 6/32. The [code index](code/README.md) explains the other checks. The [download page](packages/README.md) lists the complete archive and the seven standalone bundles.
 
 ## Citation and reuse | 引用与使用
 
-Cite the specific paper by Chuanyang Liu when discussing its results. [CITATION.cff](CITATION.cff) describes the collection. The repository supplies no single license covering every paper and script. Check the rights for the material you intend to reuse.
+Cite the specific preprint by Chuanyang Liu for its results. [CITATION.cff](CITATION.cff) describes this collection. The [manifest](docs/source-manifest.csv) identifies each PDF by its size, page count and SHA-256 digest. No single licence covers the whole collection. Check the terms for each paper or script before reusing it.

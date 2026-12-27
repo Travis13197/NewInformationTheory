@@ -1,19 +1,29 @@
-# P5 · Memory across time | 跨时记忆
+# P5 · Ties and memory | 平局与跨时记忆
 
-> [Paper guide](../../preprint/P5_Arithmetic_Tensor_Geometry/README.md) · [PDF](../../preprint/P5_Arithmetic_Tensor_Geometry/P5_towards_uti_atg.pdf) · [Source](check.py)
+[Reading guide](../../preprint/P5_Arithmetic_Tensor_Geometry/README.md) · [Original PDF](../../preprint/P5_Arithmetic_Tensor_Geometry/P5_towards_uti_atg.pdf) · [Python source](check.py)
 
-> **Three archives tie at 11/18 correct guesses, yet their probability forecasts differ. | 三种档案的猜对率同为 11/18，概率预测精度却不同。**
+> **All three archives give a guessing accuracy of 11/18, but keeping a separate tie label gives the largest Brier gain. | 三种档案的猜对率都是 11/18，单独保留平局标记时 Brier 增益最大。**
 
-## Run locally | 本地运行
+## Run the check | 运行复核程序
 
-The check uses only the Python standard library. Run the following commands in this directory with Python 3.12. Keep assertions enabled so that mismatches stop the calculation.
+Python 3.12 includes everything this example needs. Open a terminal in the folder containing `check.py`. Leave Python assertions enabled so the script stops if a value fails a check.
 
 ```bash
 python check.py
 ```
 
-## What the script tests | 脚本检验什么？
+## Read the output | 如何解读输出
 
-This check evaluates the Brier gains in Table 2: 1/54, 1/81 and 1/72. It then enumerates count vectors under even and odd permutations (G.3). Total variation first reaches 2/9 at length three for three letters and 5/324 at length six for four letters. This calculation does not test asymptotic memory bounds.
+```text
+P5: success 11/18 Brier gains 1/54 1/81 1/72
+q=3 TV for lengths 1..3: 0 0 2/9
+q=4 TV for lengths 1..6: 0 0 0 0 0 5/324
+```
 
-**Scope: independent finite check, separate from the paper’s original software. | 范围：独立的有限算例复核，与原论文的配套软件分开。**
+The first line follows the row order in Table 2. The script keeps ties separate, splits them equally or assigns them all to one side. It checks the probability of guessing correctly and the gain in mean squared error. The next lines compare sequences drawn under even and odd permutations.
+
+## Scope | 复核范围
+
+In G.3, total variation first becomes positive on draw three with three letters and draw six with four letters. The script verifies those cases by counting sequences exactly. It does not estimate how memory grows for arbitrarily large alphabets.
+
+**This independent check covers a finite example. | 这份独立脚本只复核具体的有限算例。**

@@ -1,54 +1,69 @@
 # P6 · Building a Unified Theory of Information through Arithmetic Tensor Geometry | 通过算术张量几何构建统一信息理论
 
-*From Physical Interactions to Task-Dependent Information Measures* | *从物理相互作用到依任务而定的信息量*
+*From Physical Interactions to Task-Dependent Information Measures* | *从物理相互作用到不同任务下的信息量*
 
-Chuanyang Liu · [PDF · 131 pages](P6_building_uti_atg.pdf) · [Code guide](../../code/P6_UTI_ATG/README.md) · [Python check](../../code/P6_UTI_ATG/check.py)
+Chuanyang Liu · [PDF · 131 pages](P6_building_uti_atg.pdf) · [Run the example](../../code/P6_UTI_ATG/README.md) · [Python source](../../code/P6_UTI_ATG/check.py)
 
-> **This paper compares two designs in which the extra archive rate doubles from one to two bits per reading while the ideal reset saving falls from one to about 0.07388 bit equivalents. | 本文比较了两种设计：每次读数的新增档案率从 1 比特增至 2 比特，理想复位节省却从 1 比特当量降至约 0.07388 比特当量。**
+> **This paper shows how a joint audit can require twice as much extra storage while the extra reference saves less work at reset. | 本文说明了为什么联合核验所需的额外存储量可以翻倍，新增参考在复位时节省的功却更少。**
 
-## When can a replacement stand in for the original? | 替代记录何时能代替原件？
+## When can a replacement stand in for the original? | 什么时候可以安全地替换原始记录？
 
-A laboratory sends a reading to a second site. The recipient can check it against two sealed reference registers, first separately and later together. If a replacement passes the separate tests, can the laboratory safely discard the original reading?
+A laboratory sends a reading to a second site. The recipient can compare it with two reference bits from the original trial. If a replacement passes each check separately, is it safe to discard the original?
 
-For a simple example, let $A$ and $B$ be independent fair bits and let $Y$ record whether they differ. Either reference alone is independent of $Y$. The pair determines $Y$ exactly. Flipping the reading preserves every separate test and makes every joint parity check fail.
+Let $A$ and $B$ be independent fair bits. Set $Y=1$ when they differ and $Y=0$ when they agree. Either bit alone is independent of $Y$. Together they determine it exactly. Flipping every $Y$ preserves both separate distributions and fails the joint check on every trial.
 
-P6 calls the broader research programme Unified Theory of Information (UTI). Its finite mathematical core, Record-Response Theory (RRT), specifies what later readers can test. Arithmetic Tensor Geometry (ATG) asks how to represent the required responses at separated sites when local maps and numerical precision are constrained.
+This example links the three parts of P6. The **Unified Theory of Information (UTI)** asks which physical distinctions survive. **Record-Response Theory (RRT)** specifies how to decide whether a replacement preserves them. **Arithmetic Tensor Geometry (ATG)** asks how much it costs to represent the required responses at separate sites under constraints on local operations and numerical precision.
 
-## The reference tests determine which readings can be exchanged | 参考检验决定哪些读数可以互换
+## The permitted tests determine which readings can be exchanged | 允许做哪些检验，决定了哪些读数可以互换
 
-Let $Y$ have a positive distribution on a finite alphabet. For each permitted reference test $j$, write down the conditional distribution of its outcome given $Y=y$. Group two readings together exactly when all those rows agree. The resulting label $T(y)$ describes the response class. A blind replacement $Z$ can use $Y$ and private randomness but cannot consult the protected references.
+For each possible reading $y$, list the probabilities of the outcomes of each reference test. Two readings belong to the same *response class* if all their lists agree. Write $T(y)$ for the label of that class. A blind replacement can use the original reading and independent randomness. It has no access to the sealed references.
 
-Theorem R1 (p. 12) gives a two-part criterion for exact preservation of every registered joint law:
+Theorem R1 (p. 12) assumes finitely many readings, each with positive probability, and a fixed finite set of tests. A replacement $Z$ preserves the joint distribution of the reading and each registered reference exactly if and only if
 
 $$
 P_Z=P_Y,\qquad T(Z)=T(Y)\quad\text{almost surely}.
 $$
 
-**A replacement must preserve both the frequencies of the readings and the response class of each reading. | 替代记录既要保持读数的分布，也要保留每个读数所属的响应类别。**
+**The replacement must preserve the overall distribution of readings and stay within the original reading’s response class on each trial. | 替代记录既要保持读数的总体分布，也要在每次试验中保留原读数所属的响应类别。**
 
-With independent repetitions, a fixed finite memoryless test family and vanishing total variation error for the visible block, the infimum single-reader message rate is $H(T(Y))$ bits per reading. The reader can draw a new name within a class. Reproducing the original name on every trial would impose a stronger requirement. R5–R6 specify when a new test splits an old class. R7 (p. 105) asks whether two finite controlled machines agree on whole observation histories.
+For independent repetitions and a fixed memoryless set of tests, the limiting minimum message rate for one reader is the entropy $H(T(Y))$ in bits per reading. Here the total variation error of the whole visible block must tend to zero. A reader can recover a class label and draw a fresh reading from the conditional distribution within that class. Recovering the original reading itself would impose a stronger requirement.
 
-## Four readings separate archive size from reset savings | 四个读数揭示档案大小与复位节省的差别
+R5 and R6 explain when an additional test splits a class. R7 (p. 105) extends the comparison across time: when do two finite machines produce the same distribution of observation sequences under every permitted control policy?
 
-Give four readings equal probability. Conditional on each reading, each reference bit is fair. Only the probability $c_y$ that the two references disagree changes. The old tests see one class. A joint test sees a different class for every distinct $c_y$ (pp. 19–20).
+## Four readings explain why more storage can save less work | 四个读数解释了为什么存得更多，复位时反而省功更少
 
-| Conditional disagreement probabilities | Additional archive rate (bit/reading) | Ideal reset saving in units of $k_B T_{\mathrm{bath}}\ln 2$ |
-|---|---:|---:|
-| 0, 0, 1, 1 | 1 | 1 |
-| 0.3, 0.4, 0.6, 0.7 | 2 | 0.073879 |
+Give each of four readings probability 1/4. Conditional on any reading, each reference bit is fair. A separate check of either bit puts all readings in one class. A joint check can distinguish readings by their probability of disagreement, $c_y=\Pr(A\ne B\mid Y=y)$ (pp. 19–20).
 
-The second design has four distinguishable probability rows. A single observed agreement or disagreement gives only weak evidence about which row produced it. The normalized saving is $I(Y;B\mid A)$ for resetting the reading register $Y$ with access to both reference samples instead of $A$ alone. These are two alternative joint designs under ideal reversible isothermal control.
+| Design | Disagreement probabilities for the four readings | Extra bits per reading | Ideal work saved per reset, in bit equivalents |
+|---|---|---:|---:|
+| Two classes | 0, 0, 1, 1 | 1 | 1 |
+| Four classes | 0.3, 0.4, 0.6, 0.7 | 2 | 0.073879 |
 
-**The archive must remember which probability law applies. The controller gets just one draw from that law. | 档案必须记住适用的是哪条概率律，控制器拿到的却只是从这条律中抽取的一次样本。**
+In the first design, agreement tells the controller that the reading belongs to the first pair. Disagreement identifies the second pair. In the second design, every reading allows both outcomes. Even after seeing the pair, the controller has only weak evidence about which reading occurred.
 
-## Communication and tensor representation carry different costs | 通信与张量表示的成本不同
+The archive rate counts how much information the reader needs to preserve the distinct probability laws. The reset calculation asks how much the controller learns from one pair of reference outcomes. Adding $B$ to $A$ reduces the uncertainty about $Y$ by $I(Y;B\mid A)$ bits. Under reversible isothermal control of an equal-energy register, **one bit equivalent** of ideal work is $k_B T_{\mathrm{bath}}\ln 2$, where $k_B$ is Boltzmann’s constant and $T_{\mathrm{bath}}$ is the absolute temperature. This is a comparison of minimum mean work for the same target register.
 
-With no shared seed on a unit triangle, R8 (p. 85) assigns the two designs additional communication costs of 1 and 2 length-bits. The corresponding unrestricted linear representation increments are 1/2 and 1 length-bit. The latter count distance-weighted logarithms of wire dimensions. A linear factorization need not give a protocol for delivering an actual input. Neither calculation measures energy dissipated by the apparatus.
+**The extra rate rises from 1 to 2 bits per reading, while the ideal reset saving falls from 1 to about 0.074 bit equivalents. | 每次读数需额外存储的信息从 1 比特增至 2 比特，理想复位节省的功却从 1 降至约 0.074 比特当量。**
 
-**Proof status: Theorem 3B assumes the external arithmetic hypothesis AT. The proof of 3I on page 83 has two separate gaps. | 证明状态：定理 3B 依赖外部算术假设 AT。第 83 页定理 3I 的证明另有两处需要修补。** Theorem 3A concerns the specified local linear network. Theorem 3I instead puts a binary grid on the entries of the final stochastic kernel. Vanishing error in the visible joint law need not make two entire label strings equal. The lower bound needs a count of nearby strings. The upper bound must charge for representing exceptional input rows as well. These gaps concern the argument; they do not settle the proposed formula.
+## Sending a reading and representing its probability law have different costs | 传送读数与表示其概率律的成本不同
 
-> **Key insight: To price a record, specify the reference tests, the task and the permitted implementation. Changing any one can change the answer. | 核心洞见：给记录定价前，要明确参考检验、具体任务和允许的实现方式。任一项改变都可能改变答案。**
+Place the writer and two readers at the corners of a triangle with unit sides. They share no random seed. For the two designs above, R8 (p. 85) gives additional communication costs of 1 and 2 length-bits per reading. The corresponding increases in the cost of an unrestricted linear tensor representation are 1/2 and 1 length-bit.
 
-## What to check | 如何复核
+Communication charges for how many bits travel along each link. The linear model charges for the logarithm of the dimension assigned to each link, weighted by its length. A compact tensor expression need not supply a protocol that delivers an actual reading. Neither calculation measures the energy dissipated by the apparatus.
 
-The independent script recomputes the four-reading example and tests a noisy binary reference with one random flip per block. At block length 1,024 the visible total variation distance is about 0.01439 although the two strings always differ. The paper describes a separate v3.0 bundle on p. 114. The local check covers these examples only.
+## Which claims need further proof? | 哪些结论还需要补充证明？
+
+**Theorem 3B depends on the external arithmetic hypothesis AT. The proof of Theorem 3I has two separate gaps. | 定理 3B 依赖外部算术假设 AT。定理 3I 的证明另有两处缺口。**
+
+Theorem 3A concerns a specified linear network model. Theorem 3I (p. 83) limits the precision of the probabilities in the final stochastic map. Two steps in the argument need closer scrutiny:
+
+- **Lower bound.** Two visible distributions can become arbitrarily close even when the original and replacement label strings always differ. The proof needs to count nearby strings.
+- **Upper bound.** Rare inputs still occupy rows in the complete probability table. A construction must account for the cost of representing those rows.
+
+These objections concern the proof. The proposed price formula remains a separate question.
+
+> **Key insight: The archive must distinguish probability laws. The controller sees just one outcome drawn from the applicable law. | 核心洞见：档案要能区分不同的概率分布，控制器拿到的却只是其中一个分布产生的一次观测结果。**
+
+## What the code checks | 代码复核范围
+
+The [local script](../../code/P6_UTI_ATG/check.py) recomputes the two rows of the table and tests the lower-bound argument. In a binary example it flips one randomly chosen position per block. At length 1,024 the visible joint distributions have total variation distance about 0.01439 even though the label strings never match. The paper describes its separate v3.0 replication bundle on p. 114.

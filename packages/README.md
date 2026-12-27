@@ -1,43 +1,47 @@
 # Download the collection or one paper | 下载整套资料或单篇论文
 
-> [Project overview](../README.md) · [All guides](../preprint/README.md) · [Run the examples](../code/README.md)
+[Project overview](../README.md) · [Paper index](../preprint/README.md) · [Code and dependencies](../code/README.md)
 
-**Each paper bundle contains the unchanged PDF, its English-first guide and the matching Python check with instructions. | 每个单篇包都包含原始 PDF、英文为主的双语导读以及对应的 Python 复核程序和运行说明。**
+**Choose a paper bundle to read and run one example offline. Choose the full archive for all seven papers and the later working notes. | 想离线阅读并复算一个例子，可下载单篇包。完整包收录七篇论文和后续研究稿。**
 
-The full source archive also contains the follow-up research notes and scripts. It excludes generated archives and their checksum files. The examples reproduce selected calculations. Original replication suites are separate.
+Each paper bundle pairs the original PDF with a bilingual reading guide. It also includes a Python script and instructions for checking one of the paper’s calculations. These scripts are independent checks. The original replication suites are separate.
 
 ## Archives | 压缩包
 
-- [Complete source](NewInformationTheory_source.zip) · [SHA-256](NewInformationTheory_source.zip.sha256)
+- [Complete source archive](NewInformationTheory_source.zip) · [SHA-256](NewInformationTheory_source.zip.sha256) | 完整项目包
+- [P0 · Sampling versus forecasting](P0_paper_and_guide.zip) · [SHA-256](P0_paper_and_guide.zip.sha256) | 采样与预测
+- [P1 · Seven detector positions](P1_paper_and_guide.zip) · [SHA-256](P1_paper_and_guide.zip.sha256) | 七个探测位置
+- [P2 · Evidence of origin and prediction](P2_paper_and_guide.zip) · [SHA-256](P2_paper_and_guide.zip.sha256) | 来源证据与预测能力
+- [P3 · Forecasts from a three-level quantum system](P3_paper_and_guide.zip) · [SHA-256](P3_paper_and_guide.zip.sha256) | 三能级量子系统的概率预测
+- [P4 · When the timestamp arrives late](P4_paper_and_guide.zip) · [SHA-256](P4_paper_and_guide.zip.sha256) | 测量之后才得知时间
+- [P5 · Ties and memory](P5_paper_and_guide.zip) · [SHA-256](P5_paper_and_guide.zip.sha256) | 平局与跨时记忆
+- [P6 · Joint reference tests and reset work](P6_paper_and_guide.zip) · [SHA-256](P6_paper_and_guide.zip.sha256) | 联合参考检验与复位功
 
-- [P0 · Sampling and prediction](P0_paper_and_guide.zip) · [SHA-256](P0_paper_and_guide.zip.sha256) | 采样与预测
+## Verify a download | 校验下载文件
 
-- [P1 · Detector schedules](P1_paper_and_guide.zip) · [SHA-256](P1_paper_and_guide.zip.sha256) | 探测器设置
+Save the ZIP and its matching `.sha256` file in the same folder. Open a terminal in that folder. The examples below use P0. Substitute the filename of your chosen archive.
 
-- [P2 · Auditing a record](P2_paper_and_guide.zip) · [SHA-256](P2_paper_and_guide.zip.sha256) | 记录的来源审计
-
-- [P3 · Qutrit predictions](P3_paper_and_guide.zip) · [SHA-256](P3_paper_and_guide.zip.sha256) | 三能级量子预测
-
-- [P4 · Late timestamps](P4_paper_and_guide.zip) · [SHA-256](P4_paper_and_guide.zip.sha256) | 晚到的时间戳
-
-- [P5 · Memory across time](P5_paper_and_guide.zip) · [SHA-256](P5_paper_and_guide.zip.sha256) | 跨时记忆
-
-- [P6 · Joint references](P6_paper_and_guide.zip) · [SHA-256](P6_paper_and_guide.zip.sha256) | 联合参考
-
-## Verify and run | 校验与运行
-
-For a single paper, extract the ZIP with its folders intact. Open the guide in `preprint/` or the instructions in `code/`. The code guide lists dependencies and a command to run in that directory. The scripts for P0, P1, P4 and P5 use only the standard library. The quantum calculation in P3 uses NumPy. P2 and P6 also require SciPy.
-
-Compare the SHA-256 digest with the matching `.sha256` file. For example, run one of these commands from the download directory:
+**Windows PowerShell.** Compare the two hexadecimal strings. Uppercase and lowercase letters are equivalent.
 
 ```powershell
-Get-FileHash P0_paper_and_guide.zip -Algorithm SHA256
+(Get-FileHash .\P0_paper_and_guide.zip -Algorithm SHA256).Hash
+Get-Content .\P0_paper_and_guide.zip.sha256
 ```
+
+**Linux.** A matching digest prints the filename followed by `OK`.
 
 ```bash
 sha256sum -c P0_paper_and_guide.zip.sha256
 ```
 
-## Rebuild all archives | 重建全部压缩包
+**If the digests differ, download both files again before running the code. | 如果校验值不同，请重新下载压缩包和校验文件，再运行代码。**
 
-Run `python tools/make_release.py` from the repository root with Python 3.12. The command builds seven individual archives and a full source archive, each with a SHA-256 file.
+## Read and run offline | 离线阅读与复算
+
+Extract the whole ZIP. Keep the folder structure intact so that the links between the paper and its code continue to work. In a single-paper bundle, open the README under `preprint/` to read the guide. Open the README under `code/` for the command and expected output. In the full archive, start with the top-level README.
+
+P0, P1, P4 and P5 use the Python standard library. P3 needs NumPy. P2 and P6 need NumPy and SciPy. Install the required packages before going offline. The numerical examples read no external datasets.
+
+## Rebuild the archives | 重新打包
+
+Run `python tools/make_release.py` from the full project’s root directory with Python 3.12. This creates seven paper bundles and one source archive, each with a checksum file. The source archive excludes generated ZIPs and their checksums to avoid nesting archives.

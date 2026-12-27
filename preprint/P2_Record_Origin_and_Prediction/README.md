@@ -2,38 +2,47 @@
 
 *A Record Can Preserve Evidence of Origin While Losing a Prediction* | *记录可以保留来源证据，同时失去对某个问题的预测能力*
 
-Chuanyang Liu · [PDF · 24 pages](P2_record_origin_and_prediction.pdf) · [Code guide](../../code/P2_Record_Audit/README.md) · [Python check](../../code/P2_Record_Audit/check.py)
+Chuanyang Liu · [PDF · 24 pages](P2_record_origin_and_prediction.pdf) · [Run the example](../../code/P2_Record_Audit/README.md) · [Python source](../../code/P2_Record_Audit/check.py)
 
-> **This paper finds two ways to retain 14/15 of the audit value. One loses all predictive power for a chosen contrast; the other keeps 196/225 of its explained variance. | 本文给出两种都保留 14/15 审计价值的方案。对同一个指定差异，前者完全失去预测力，后者保留原可解释方差的 196/225。**
+> **This paper compares two archives that retain the same ability to distinguish measurement from simulation. One loses all predictive power for a particular difference between inputs. | 本文比较了两种档案。它们区分真实测量与模拟的能力相同，其中一种却完全失去了预测某项输入差异的能力。**
 
 ## Why keep the trial pairing? | 为什么要保留同一次试验的配对关系？
 
-Suppose a detector and a simulator report the same frequencies for every source setting. A reader sees only a report. What other evidence could reveal which route produced it?
+A detector and a simulator issue reports with identical frequencies for every input. An auditor who sees only the reports cannot tell which process produced them. What changes if the auditor can also inspect a tag saved earlier in the same trial?
 
-The archivist keeps a tag from the original detector record before the report arrives. The real route draws a fresh event from the source input. The simulator generates a report from the record. Even when the report frequencies agree, the simulator can leave a different association between tag and report.
+The archivist creates the tag by compressing the detector record before the report arrives. In a real measurement, the report depends on the source input and uses fresh randomness. In a simulation, the report comes from the detector record. Matching the report frequencies still leaves room for different associations between tag and report.
 
-The auditor sees these two values together. P2 asks how reliably a single test can distinguish the routes against any simulator meeting the calibration tolerance. A second reader uses the tag to predict the source. Those readers evaluate different properties of the same archive (pp. 2–4, Appendix A1).
+The auditor has to choose one test that works against every simulator within the calibration tolerance. A forecaster uses the same tag to answer a question about the input. The paper compares what survives compression for each reader (pp. 2–4, A1).
 
-## Breaking the pairing affects the two tasks at different rates | 打乱配对对两类任务的影响不同
+## Breaking the pairing hurts prediction faster than auditing | 打乱配对后，预测收益下降得更快
 
-At exact calibration, replace the archived tag with an independent draw from its own distribution on a fraction $p$ of trials. Hide the replacement flag. The audit advantage over guessing scales by $1-p$. The explained variance of each source target scales by $(1-p)^2$ because the deviation of its posterior mean from the prior mean shrinks before squaring. At half replacement, half the audit advantage survives and only a quarter of the explained variance remains.
+With equally likely routes, random guessing identifies the source of a report half the time. The *audit advantage* is the guaranteed improvement over that baseline. To see how much it depends on pairing, replace the tag on a randomly selected fraction $p$ of trials with an independent tag drawn from the same distribution. Keep the replacement hidden.
 
-**The evidence lies in how the two columns line up. Shuffling can leave each histogram intact. | 证据来自两列数据如何逐次对应。打乱配对可以保留每一列的直方图。**
+Under exact calibration, the audit retains a fraction $1-p$ of its original advantage. For any input quantity being predicted, the fraction of the original explained variance that remains is $(1-p)^2$. The extra square appears because the prediction score depends on the squared change in the conditional mean.
 
-## A high audit score can hide a blind direction | 较高的审计得分可以掩盖预测盲区
+**Replace half the tags and the audit keeps half its advantage. Prediction retains only a quarter of the variance originally explained. | 随机替换一半标签后，审计仍保留相对盲猜优势的一半，预测能解释的方差却只剩原来的四分之一。**
 
-The sixteen-input Hadamard example has fifteen equally weighted contrasts. One tag rule replaces the sign on a single row with a fair coin. A second weakens every row equally. Both retain 14/15 of the full audit value. On the affected contrast, the first rule keeps zero explained variance and the second keeps $(14/15)^2=196/225$ of the original value (p. 10, A13).
+## The same audit score can hide a missing prediction | 相同的审计得分可能掩盖预测盲区
 
-The storage question also depends on the design. On p. 6, the Hadamard schedule and the family of all balanced splits match in squared prediction risk and full audit value. At zero tolerance with 16 addresses, 6,435 equiprobable setting indices and the stated noise parameters, preserving the full audit takes 5 versus 14 fixed-length bits. The auditor has no separate copy of the setting.
+In the sixteen-input example, a Hadamard design supplies fifteen equally weighted ways to contrast groups of inputs. One compression rule replaces the sign of a single contrast with a fair coin. The other weakens all fifteen contrasts equally. Both retain 14/15 of the full audit advantage (p. 10, A13).
 
-**With equal prediction risk, the two designs need 5 and 14 bits respectively to retain the full audit value. | 即使预测风险相同，完整保留审计能力所需的定长标签仍可分别为 5 和 14 比特。**
+| Compression rule | Audit advantage retained | Explained variance retained for the selected contrast |
+|---|---:|---:|
+| Randomise the selected contrast | 14/15 | 0 |
+| Weaken all contrasts equally | 14/15 | 196/225 |
+
+**The fraction 14/15 measures retained advantage over guessing. It is not the probability of a correct decision. | 14/15 表示相对盲猜的优势保留了多少，不能解读为判对的概率。**
+
+The archive size poses a separate question. On p. 6, two instruments match in squared prediction risk and full audit value. Both have 16 addresses and 6,435 equally likely setting indices. In both designs, the detector reports the wrong half of a split with probability 1/10. The reference sampler assigns a total probability of 7/8 to the reported half (Eq. 8). At exact calibration, an auditor with no separate setting log needs a 5-bit tag for the Hadamard design and a 14-bit tag for the design using all balanced splits.
 
 ## The image replay leaves the accuracy difference unresolved | 图像重放未能判定准确率差异
 
-On 897 held-out optical digit images, the fitted six-tag rule exceeded the two-tag rule by 0.1369 percentage points. The nominal 95% Hoeffding interval ran from −2.46 to 2.73 percentage points (Table 3, p. 11). **The interval includes zero and establishes neither superiority nor equivalence. | 区间包含零，既未证实六标签更优，也未证实两种方案等效。** The separate paired study on p. 13 is a proposal: its calculated power is 88.33% for 473 pairs and 90.03% for 499 pairs.
+**Public data.** On 897 held-out images of handwritten digits, the fitted six-tag rule exceeded the two-tag rule by 0.1369 percentage points. The nominal 95% Hoeffding interval ran from −2.46 to 2.73 percentage points (Table 3, p. 11). This interval includes zero. It establishes neither superiority nor equivalence.
 
-> **Key insight: A route test can distinguish the specified models without identifying a unique causal history. Test every source contrast that the archive must preserve. | 核心洞见：检验能区分指定的生成模型，却未必能唯一追溯因果历史。档案必须保留的源差异应逐项检验。**
+**Proposed experiment.** Page 13 describes a separate paired test. The calculated probability of detecting the specified effect is 88.33% for 473 pairs and 90.03% for 499 pairs. These are design calculations, not observed detection rates.
 
-## What to check | 如何复核
+> **Key insight: If a future reader needs a particular prediction, test that prediction directly. A good audit score cannot guarantee it. | 核心洞见：如果后来的读者需要某项预测，就应直接检验这项预测。高审计得分无法替它作保证。**
 
-The independent script checks the contrast arithmetic and the paired-study design. The original image replay used scikit-learn’s optical digits and a separate replication package. The script does not recreate that split or refit the model. P3 asks a related question about quantum archives: what does an entire curve of correct guesses leave out?
+## What the code checks | 代码复核范围
+
+The [local script](../../code/P2_Record_Audit/check.py) recomputes the table and the paired-test power. It does not refit the model on the optical digits dataset. The audit compares specified mechanisms; it cannot uniquely reconstruct how an arbitrary report was produced. P3 asks what even a complete set of optimal guessing scores leaves out.

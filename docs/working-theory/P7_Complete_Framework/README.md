@@ -1,29 +1,31 @@
-# P7 · Physical records, task value and cost | 物理记录、任务价值与实现代价
+# P7 · What changes when an archive gains a new reference? | 档案新增一项参考，哪些结论会改变？
 
-[Project overview](../../../README.md) · [Seven preprints](../../../preprint/README.md) · [Follow-up checks](../../../code/P7_Unified_Framework/README.md)
+[Project overview](../../../README.md) · [Seven preprints](../../../preprint/README.md) · [Numerical checks](../../../code/P7_Unified_Framework/README.md)
 
-> **P7 is a set of working notes, separate from the seven preprints. | P7 是后续研究工作稿，与七篇预印本分开收录。**
+> **P7 collects working notes written after the seven preprints. It is a separate research draft. | P7 收录七篇预印本之后的研究笔记，单列为工作稿。**
 
-Suppose an archive passes every test available today. A year later a second laboratory opens a reference from the original trial. Which substitutions can that laboratory now detect? What would it have cost to preserve the missing distinction from the start?
+An archive passes every check available today. A year later, a second laboratory opens a log from the original trials. A replacement that once looked indistinguishable now disagrees with that log. How much of the original record would the archivist have needed to keep to avoid the discrepancy?
 
-The draft follows these questions across several tasks. For example, preparing a new pair of readings with prescribed statistics differs from delivering a reading that already occurred at a remote source. The second task requires a link to the original trial. A change in communication rules can change the attainable cost in either task.
+The difference between two tasks makes the problem concrete. A laboratory can generate a fresh pair of readings that follow a specified distribution. Delivering a reading that already occurred at a remote site requires something more: the recipient must be able to match it to the original trial. A protocol that solves the first task can fail the second.
 
-**Key insight: The target of a comparison must include the references the reader can actually inspect. | 核心洞见：定义比较目标时，必须把读者实际能查验的参考也算进去。**
+**Key insight: A test of the original trial needs a reference tied to that trial. Matching the distribution of new readings alone cannot preserve that link. | 核心洞见：核验原来的那次试验，需要能追溯到该次试验的参考。只复现新读数的分布，无法保证保留这种联系。**
 
-## Reading the drafts | 工作稿阅读顺序
+## Where to start | 从哪里读起
 
-The linked research documents are in Chinese. Version labels refer to the source drafts; their review notes record project assessments and do not indicate external peer review.
+The documents below are in Chinese. Their version labels identify the drafts they discuss. Review notes record project assessments and carry no claim of external peer review.
 
-1. [Main working draft](Building_a_Unified_Theory_of_Information.md) · How the trial and the permitted operations define a response.
-2. [Mapping propositions](strict_mapping_propositions.md) · What changes when the permitted tests or the loss function change.
-3. [Proof map](degeneration_map.md) · Extra assumptions for links to established results.
-4. [Claim and evidence ledger](claims_evidence_ledger.md) · Conditional results and open conjectures.
-5. [Review notes](independent_review.md) · Proof gaps and missing physical tests.
-6. [Validation protocol](validation_protocol.md) · Published measurements from other devices and proposals for new tests.
-7. [Calculation notes](finite_checks_source.md) · Historical calculations and counterexamples.
+| If you want to know… | Read |
+|---|---|
+| What a reader is allowed to observe | [Main working draft](Building_a_Unified_Theory_of_Information.md) |
+| When matching observations also guarantees matching decision risks | [Mapping propositions](strict_mapping_propositions.md) |
+| Which assumptions connect the model to established results | [Proof map](degeneration_map.md) |
+| Which statements are definitions, conditional results or conjectures | [Claim and evidence ledger](claims_evidence_ledger.md) |
+| Where a proof or an experiment is missing | [Review notes](independent_review.md) |
+| Which measurements came from published studies and which tests are proposed | [Validation protocol](validation_protocol.md) |
+| How the worked examples were calculated | [Calculation notes](finite_checks_source.md) |
 
-## Which claims remain open? | 哪些主张仍未解决？
+## What remains unresolved? | 哪些问题仍未解决？
 
-The draft separates the cost of representing a probability law from the success probability of a physical preparation. The proposed joint price formulas require proofs within each permitted class of operations. The general multi-letter transport conjecture also needs a construction that respects all output capacities at once.
+A compact representation of a probability law says little about how often a physical device can prepare it successfully. To compare these costs, the draft needs a lower bound and a protocol that reaches it under the same rules. In a separate conjecture about multiple input types, several types can request the same output. A valid construction must show that their combined demand fits the available probability mass.
 
-**The finite calculations do not verify an end-to-end experiment or a universal energy law. | 有限计算没有验证整套装置实验，也没有确立普适的能耗定律。**
+**Finite examples can reveal a failed assumption. A general proof must cover every case allowed by the model. | 有限算例可以揭露失效的假设。一般性证明则要覆盖模型允许的所有情形。**

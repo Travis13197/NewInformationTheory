@@ -1,19 +1,27 @@
-# P1 · Detector schedules | 探测器设置
+# P1 · Seven detector positions | 七个探测位置
 
-> [Paper guide](../../preprint/P1_Detector_Before_Question/README.md) · [PDF](../../preprint/P1_Detector_Before_Question/P1_detector_before_question.pdf) · [Source](check.py)
+[Reading guide](../../preprint/P1_Detector_Before_Question/README.md) · [Original PDF](../../preprint/P1_Detector_Before_Question/P1_detector_before_question.pdf) · [Python source](check.py)
 
-> **All 21 standard comparisons tie. Changing the background separates the schedules. | 21 项标准比较全部打平，背景频率改变后两种设置的得分出现差别。**
+> **Two schedules tie on all 21 standard tests. Changing the frequencies of the other positions breaks the tie. | 两种设置方案在 21 项标准测试中的得分都相同。只改变其他位置的命中频率，得分就出现了差别。**
 
-## Run locally | 本地运行
+## Run the check | 运行复核程序
 
-The check uses only the Python standard library. Run the following commands in this directory with Python 3.12. Keep assertions enabled so that mismatches stop the calculation.
+Python 3.12 includes everything this example needs. Open a terminal in the folder containing `check.py`. Leave Python assertions enabled so the script stops if a value fails a check.
 
 ```bash
 python check.py
 ```
 
-## What the script tests | 脚本检验什么？
+## Read the output | 如何解读输出
 
-The script enumerates the seven cyclic shifts of {0, 1, 3} and all 35 triples with rational arithmetic. It checks 100/10989 on each standard pair and the changed-background fractions 16/1763 and 560464/61484625 (Fig. 3, B6). The general optimality proof and the original replication suite described on page 12 fall outside this example.
+```text
+P1: 21 standard comparisons: 100/10989 ; changed background: 16/1763 560464/61484625
+```
 
-**Scope: independent finite check, separate from the paper’s original software. | 范围：独立的有限算例复核，与原论文的配套软件分开。**
+The first fraction is the common score for every standard pair. The next two give the scores for positions 0 and 1 after the background changes. The wheel drops below the common score. The design that uses all 35 triples stays above it.
+
+## Scope | 复核范围
+
+Figure 3 and B6 give the inputs. The script compares exact fractions, so rounding the displayed values cannot change the ordering. The paper gives the general argument for optimality separately.
+
+**This independent check covers a finite example. | 这份独立脚本只复核具体的有限算例。**

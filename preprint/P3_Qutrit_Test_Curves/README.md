@@ -2,46 +2,57 @@
 
 *An Exact Qutrit Test Curve Does Not Fix Single-Carrier Predictive Power* | *精确的三能级量子判别曲线无法唯一确定单载体预测能力*
 
-Chuanyang Liu · [PDF · 17 pages](P3_qutrit_test_curves.pdf) · [Code guide](../../code/P3_Qutrit/README.md) · [Python check](../../code/P3_Qutrit/check.py)
+Chuanyang Liu · [PDF · 17 pages](P3_qutrit_test_curves.pdf) · [Run the example](../../code/P3_Qutrit/README.md) · [Python source](../../code/P3_Qutrit/check.py)
 
-> **This paper exhibits three-level quantum preparations with identical optimal guessing curves but different best probability forecasts from one fresh carrier. | 本文构造了最优猜测曲线完全相同的三能级量子制备。用一个新载体预测标签概率时，它们能达到的最佳精度却不同。**
+> **This paper shows that two pairs of three-level quantum states can give identical guessing scores at every prior, yet support different levels of accuracy in a probability forecast. | 本文比较了两组三能级量子态，每组各有两个态。无论先验概率如何变化，两组的最优猜对率始终相同，单次测量能达到的概率预测精度却不同。**
 
-## What can a score sheet tell us? | 一张成绩单能告诉我们什么？
+## What does a score sheet leave out? | 成绩单漏掉了什么？
 
-A referee records whether a reader guessed a hidden label correctly. The laboratory can change how often each label occurs and tune its measurement for every setting. If the archive stores the best success rate at every setting, can a new reader recover how confidently a single measurement can predict the label?
+Two readers predict that a hidden label is positive. One gives it a 51% chance; the other gives it 99%. A score sheet that records only whether they guessed correctly gives them the same mark. A probability score treats those forecasts differently.
 
-The distinction matters for probability forecasts. Reporting 51% and reporting 99% both predict the same winning label. A correct-or-incorrect score treats them alike. Squared loss also scores the confidence attached to the choice.
+Now let a laboratory vary how frequently it prepares each of two labels. At each frequency, it chooses the quantum measurement that gives the highest probability of guessing correctly. If the laboratory archives that entire curve, does it have enough information to recover the best probability forecast?
 
-P3 fixes the entire guessing curve and asks which quantum preparations are compatible with it. Within that set it optimizes a second task: measure one fresh carrier, report a probability for an equally likely binary label and minimize the mean squared error.
+P3 holds the curve fixed and asks which pairs of quantum states can produce it. For each compatible pair, the reader gets one fresh system, with the two labels equally likely. The reader can choose one measurement for that pair and report a probability for each outcome.
 
-## One exact curve admits a range of forecast gains | 同一条精确曲线对应一段预测增益区间
+## The same guessing curve allows different forecast errors | 猜测曲线相同，预测误差仍可不同
 
-Let $a$ and $b$ be the two density matrices and $t$ the prior probability of the first label. The optimal guessing bias $u(t)=\lVert ta-(1-t)b\rVert_1$ equals twice the best success probability minus one. The norm sums the singular values. Each point permits a different measurement. A probability forecast uses one physical measurement, described by a positive operator-valued measure (POVM), and a report for each outcome.
-
-When the joint support has dimension at most two, the full curve determines the best gain. Theorem 4 (pp. 5–6) gives a different answer for three levels, or a *qutrit*. With $s=2t-1$, the specific curve and the compatible gains satisfy
+Let $a$ and $b$ be the density matrices for the two labels, and let $t$ be the prior probability of the first label. The best guessing probability is $(1+u(t))/2$, where
 
 $$
-U_\star(s)=\frac{|s|+\sqrt{s^2+3}}{3},\qquad G(\xi)=\frac18+\frac{\xi}{5},\qquad 0\leq\xi\leq\frac1{24}.
+u(t)=\lVert ta-(1-t)b\rVert_1.
 $$
 
-Here $\xi$ changes how the preparation distributes coherence among the three levels. The gain $G$ measures the reduction in single-event Brier risk relative to a blind forecast. The midpoint 31/240 minimizes the largest absolute error for this curve (Fig. 3 and Appendix C).
+The trace norm sums the singular values. A different measurement can give the optimum at each $t$. For the forecast, the reader instead chooses a single measurement to minimise the expected squared error. Call the resulting improvement over always reporting 1/2 the *Brier gain* $G$.
 
-**The best gain ranges from 1/8 to 2/15. Any estimate based on this curve alone has a worst-case absolute error of at least 1/240. | 最优增益从 1/8 到 2/15。仅凭这条曲线估计增益，最坏情况下的绝对误差至少为 1/240。**
+When the two states together occupy at most two dimensions, the full guessing curve determines $G$. Theorem 4 (pp. 5–6) shows how that conclusion changes for a three-level system, or *qutrit*. Set $s=2t-1$. For the following particular curve, the parameter $\xi$ shifts coherence between levels without changing any point on the curve:
 
-**More repetitions can sharpen the same score without resolving this ambiguity. | 重复测量能提高同一得分的估计精度，却无法消除这里的歧义。**
+$$
+U_\star(s)=\frac{|s|+\sqrt{s^2+3}}{3},\qquad
+G(\xi)=\frac18+\frac{\xi}{5},\qquad 0\leq\xi\leq\frac1{24}.
+$$
 
-## Ordered blocks reveal what the scores omit | 有序联合读出能识别成绩单遗漏的差异
+**The gain ranges from 1/8 to 2/15. Even an exact copy of this curve leaves a worst-case estimation error of at least 1/240. | 增益从 1/8 到 2/15。即使精确知道整条曲线，仅凭它估计增益，最坏情况下的绝对误差仍至少为 1/240。**
 
-The paper also studies archives of parity guesses. For a group of $k$ independent labels at prior $t$ and score visibility $\eta$, the expected signed score is $\eta u(t)^k$. Longer groups suppress weak signals. Theorems 1–3 analyze when the scores suffice to estimate equal-prior Holevo information and why a fixed finite menu of priors can leave an error floor.
+The endpoints differ by 1/120. Reporting their midpoint, 31/240, halves that gap and achieves the smallest possible worst-case error. Repeating the same guessing tests cannot reduce it further (Fig. 3, Appendix C).
 
-For the qutrit family, fresh ordered blocks supply a different observation. A four-carrier cyclic measurement identifies the gain; distinguishing the two interior conjugate branches requires six slots in the paper’s model. Preparation labels are public. Each block shares one unknown random unitary, redrawn independently for the next block. The number of slots counts carriers in each block. Precision also depends on how many times the measurement is repeated.
+## A different measurement resolves the ambiguity | 改变测量方式可以消除歧义
 
-> **Key insight: An archive of optimal decisions can omit the confidence available to a single measurement. | 核心洞见：即使档案收齐了最优判决，也会漏掉一次测量能给出的置信程度。**
+The paper also studies scores for guessing whether a group contains an even or odd number of positive labels. For $k$ independent labels with the same prior, the expected signed score is $\eta u(t)^k$, where $\eta$ measures how reliably the score is recorded. A larger group suppresses a weak signal. Theorems 1–3 examine when these scores can still recover the Holevo information, a quantity that bounds what a measurement can reveal about the label.
 
-## Reading note on the estimator | 估计式的核读提示
+The qutrit example calls for new data. A cyclic measurement on ordered blocks of four fresh carriers identifies the gain. Distinguishing the two complex-conjugate branches inside this family requires six carriers per block. The labels are public and all carriers in a block share one unknown random change of basis. A new basis is drawn independently for each block. The block size and the number of repetitions are separate requirements.
 
-**Use the signed sample mean in the linear estimator. | 线性估计式应使用带符号的样本均值。** For the four-slot setting on pp. 6 and 15, the proposed correction is $\widehat G=41/360+9\bar Y_2/(20\eta)$ for known positive visibility and zero offset. Taking the absolute value of the sample mean introduces folding bias. A common shift in two binary response means cancels in their difference, but the variance still depends on the shifted means and any covariance. The variance describes the proposed estimator. On p. 10, a conditional calculation needs the actual signal allocated to each group before averaging over assignments. These are reading notes; the PDF is unchanged.
+> **Key insight: More precise scores cannot recover a distinction that every score discards. A new observable can. | 核心洞见：所有得分都遗漏的差异，靠提高得分精度也找不回来。换一种观测量却能识别它。**
 
-## What to check | 如何复核
+## Reading note: the sign matters | 核读提示：正负号会影响估计结果
 
-The independent script compares the endpoints at 1,001 priors and computes both gains from the matrices. Appendix C gives the analytic argument for the full curve. P4 asks how late timing information changes the interpretation of a measurement already made.
+**The proposed linear estimator uses the signed sample mean. | 建议修正后的线性估计式保留样本均值的正负号。** For the four-carrier setting on pp. 6 and 15, write $\bar Y_2$ for the mean of the signed outcomes. With known visibility $\eta>0$ and zero offset, the corrected expression is
+
+$$
+\widehat G=\frac{41}{360}+\frac{9\bar Y_2}{20\eta}.
+$$
+
+Taking the absolute value of the mean folds negative fluctuations upwards. In the two-setting estimator, a shared offset cancels from the difference of means. Its variance still depends on the shifted binary means and any covariance. The formula describes that estimator; a lower bound for all estimators requires a separate argument. On p. 10, a calculation conditional on group assignment must use the signal actually assigned to each group before averaging over assignments. These notes leave the PDF unchanged.
+
+## What the code checks | 代码复核范围
+
+The [local script](../../code/P3_Qutrit/check.py) compares the two endpoints at 1,001 priors and computes both gains from the state matrices. Appendix C gives the analytic argument for all priors. P4 asks what a reader can learn from information disclosed after the measurement.

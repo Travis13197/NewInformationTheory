@@ -1,20 +1,28 @@
-# P3 · Qutrit predictions | 三能级量子预测
+# P3 · Forecasts from a three-level quantum system | 三能级量子系统的概率预测
 
-> [Paper guide](../../preprint/P3_Qutrit_Test_Curves/README.md) · [PDF](../../preprint/P3_Qutrit_Test_Curves/P3_qutrit_test_curves.pdf) · [Source](check.py)
+[Reading guide](../../preprint/P3_Qutrit_Test_Curves/README.md) · [Original PDF](../../preprint/P3_Qutrit_Test_Curves/P3_qutrit_test_curves.pdf) · [Python source](check.py)
 
-> **The endpoint curves agree at 1,001 priors. Their single-carrier gains are 1/8 and 2/15. | 两条端点曲线在 1,001 个先验点上吻合，单载体增益分别为 1/8 和 2/15。**
+> **The two pairs of states agree on the guessing curve at 1,001 priors. Their best forecast gains are 1/8 and 2/15. | 两组量子态在 1,001 个先验点上的最优猜测得分吻合，最佳预测增益却分别为 1/8 和 2/15。**
 
-## Run locally | 本地运行
+## Run the check | 运行复核程序
 
-The numerical calculation requires NumPy. Run the following commands in this directory with Python 3.12. Keep assertions enabled so that mismatches stop the calculation.
+This example uses Python 3.12 with NumPy. Skip the first command if the dependency is installed. Open a terminal in the folder containing `check.py`. Leave Python assertions enabled so the script stops if a value fails a check.
 
 ```bash
 python -m pip install numpy
 python check.py
 ```
 
-## What the script tests | 脚本检验什么？
+## Read the output | 如何解读输出
 
-For each pair of states, the script checks that the matrices have unit trace and no negative eigenvalues beyond rounding error. It then compares their guessing curves on a grid. The script solves for the best Brier gain and checks the four-slot trace formula at both endpoints. The midpoint error is 1/240. See Theorem 4 and Appendix C for the proof between grid points.
+```text
+P3: 1001 points agree to 1e-12; gains=0.125000000, 0.133333333; radius=0.004166667
+```
 
-**Scope: independent finite check, separate from the paper’s original software. | 范围：独立的有限算例复核，与原论文的配套软件分开。**
+The script constructs the two endpoint pairs from Theorem 4. It checks that each density matrix has trace one and that any negative eigenvalues are within rounding error. It then compares guessing scores and calculates the best gain in mean squared error for each pair. The reported radius is half the gap between the gains.
+
+## Scope | 复核范围
+
+Appendix C gives the proof for the whole curve. The numerical grid tests the two endpoints and the trace identity behind the signed estimator. It does not sample physical measurement outcomes.
+
+**This independent check covers a finite example. | 这份独立脚本只复核具体的有限算例。**

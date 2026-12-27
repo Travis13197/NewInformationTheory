@@ -1,19 +1,30 @@
-# P4 · Late timestamps | 晚到的时间戳
+# P4 · When the timestamp arrives late | 测量之后才得知时间
 
-> [Paper guide](../../preprint/P4_Timestamps_and_Quantum_Records/README.md) · [PDF](../../preprint/P4_Timestamps_and_Quantum_Records/P4_timestamps_and_quantum_records.pdf) · [Source](check.py)
+[Reading guide](../../preprint/P4_Timestamps_and_Quantum_Records/README.md) · [Original PDF](../../preprint/P4_Timestamps_and_Quantum_Records/P4_timestamps_and_quantum_records.pdf) · [Python source](check.py)
 
-> **With three saved outcomes, two and four equal late time bins recover 25% and about 42.7% of the advance-time benchmark. | 保留三种读出结果时，晚到的两个和四个等宽时间区间分别恢复提前知时基准的 25% 和约 42.7%。**
+> **On a lossless half turn with three detector outcomes, two late time labels recover 25% of the gain from knowing the exact time in advance. Four recover about 42.7%. | 自旋无衰减地转过半圈，探测器有三种结果。以测量前知道准确时间为基准，测量后把时间分成两段告知读者可恢复 25% 的增益，分成四段可恢复约 42.7%。**
 
-## Run locally | 本地运行
+## Run the check | 运行复核程序
 
-The check uses only the Python standard library. Run the following commands in this directory with Python 3.12. Keep assertions enabled so that mismatches stop the calculation.
+Python 3.12 includes everything this example needs. Open a terminal in the folder containing `check.py`. Leave Python assertions enabled so the script stops if a value fails a check.
 
 ```bash
 python check.py
 ```
 
-## What the script tests | 脚本检验什么？
+## Read the output | 如何解读输出
 
-The first example holds the detector at three outcomes while the clock splits a lossless half turn into equal intervals. Finer timing helps. The gain approaches half the advance-time benchmark (Theorem 2). With only two saved outcomes, the worst-case gain stays zero even with an exact late timestamp. A separate check uses the damped spin from Table 1. There the absolute gains are 0.0054 and 0.0081.
+```text
+P4: bins=1 ratio=0.000000 gain=0.00000000
+P4: bins=2 ratio=0.250000 gain=0.00810000
+P4: bins=4 ratio=0.426777 gain=0.01382756
+limit=0.01620000 early=0.03240000
+```
 
-**Scope: independent finite check, separate from the paper’s original software. | 范围：独立的有限算例复核，与原论文的配套软件分开。**
+The detector has three possible outcomes throughout this calculation. Only the number of equal time intervals changes. The `gain` column gives the absolute reduction in mean squared error. Divide it by `early` to get `ratio`. Even with exact timing after measurement, this ratio reaches only one half.
+
+## Scope | 复核范围
+
+Theorem 2 describes a half turn with no decay. Table 1 uses a different model in which the spin amplitude halves. The script checks that the absolute gain falls from 0.0081 to 0.0054 when timing arrives late.
+
+**This independent check covers a finite example. | 这份独立脚本只复核具体的有限算例。**
