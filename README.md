@@ -11,7 +11,16 @@ These seven preprints by Chuanyang Liu ask what a physical record preserves when
 [Paper index](preprint/README.md) · [Code](code/README.md) · [Downloads](packages/README.md) · [Verification report](docs/verification-report.md) · [Citation](CITATION.cff)
 
 ## Where to start | 从哪里读起
-
+### Please Read (We want to build a new foundation for Information):
+0. [Building a Unified Theory of Information](https://www.alphaxiv.org/abs/2612.physical-information-future-experiments)
+1. [Some Thoughts on the Physical Nature of Information: The Observer Is the Creator of Record](https://www.alphaxiv.org/abs/2612.nature-information-observer-creator)
+2. [A Unified Theory of Information for finite physical record](https://www.alphaxiv.org/zh/abs/2612.unified-information-finite-physical-records)
+3. [Can a Physical Record Distinguish a Measurement From a Simulation? A Record Can Preserve Evidence of Origin While Losing a Prediction](https://www.alphaxiv.org/abs/2612.physical-records-measurement-simulation)
+4. [What Can a Timestamp Recover From a Quantum Record?](https://www.alphaxiv.org/abs/2612.quantum-record-timestamp-recovery)
+5. [What Survives in a Physical Record? An Exact Qutrit Test Curve Does Not Fix Single-Carrier Predictive Power](https://www.alphaxiv.org/abs/2612.qutrit-test-curves-predictive-power)
+6. [What Should a Detector Record Before the Question Is Known? What a Reading Reveals Depends on What Else Could Have Produced It](https://www.alphaxiv.org/abs/2612.detector-records-optimal-design)
+7. [Towards a Unified Theory of Information: An Operational Framework Based on Arithmetic Tensor Geometry](https://www.alphaxiv.org/abs/2612.physical-records-reconstruction-arithmetic-tensor-geometry)
+  
 For a first example, start with **P0**. To see why quantum measurements complicate the picture, read **P3** and **P4** together. **P5** connects the different ways of scoring a record. **P6** gives the mathematical framework and asks what it costs to share a record between sites.
 
 | Paper | Question | Read | Recalculate |
