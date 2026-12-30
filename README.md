@@ -1,6 +1,7 @@
-# Building the New Information Theory Based on Arithmetic Tensor Geometry | 基于算术张量几何构建新信息理论
+# Building the New Information Theory Based on Arithmetic Tensor Geometry and Synthetic Arithmetic Cohomology
+ | 基于算术张量几何与合成算术上同调构建新的统一信息理论
 
-**After two systems interact and separate, what can one still tell us about the other? | 两个系统相互作用后分开，从一个系统还能读出另一个系统的哪些信息？**
+**What is the true physical nature of information？the interation？After two systems interact and separate, what can one still tell us about the other? | 两个系统相互作用后分开，从一个系统还能读出另一个系统的哪些信息？**
 
 A bright spot on a photographic plate could be a star or a scratch. Ten perfect copies all show the same spot. A second telescope trained on the same patch of sky that night gives us a way to tell the two explanations apart.
 
